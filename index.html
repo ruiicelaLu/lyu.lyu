@@ -2058,6 +2058,15 @@
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <meta name="theme-color" content="#F4D078">
   <meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+.route-v5-card{display:flex;flex-direction:column;gap:7px;border:2px solid var(--ink);border-radius:13px;background:var(--card-white);padding:11px;margin:9px 0;font-size:.85rem}
+.route-v5-card .input-box{width:100%;min-width:0;box-sizing:border-box}
+.route-v5-card small{color:var(--ink-soft);line-height:1.5}
+.route-v5-leg{border-top:1px dashed var(--bg-dot);padding:6px 0;overflow-wrap:anywhere}
+.route-v5-sort{display:flex;gap:5px;flex-wrap:wrap}
+.route-v5-coords{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.route-v5-btn{margin:6px 0;max-width:100%;white-space:normal}
+</style>
 </head>
 <body>
   <div class="app-container">
@@ -2800,7 +2809,8 @@
 
       const localAirports = AIRPORTS_DB
         .filter(ap => ap.zh.toLowerCase().includes(qLower) || ap.en.toLowerCase().includes(qLower) || ap.city.toLowerCase().includes(qLower) || ap.iata.toLowerCase() === qLower)
-        .map(ap => ({ name: `${ap.zh} (${ap.iata})`, detail: `${ap.country} ${ap.city} · ${ap.en}`, lat: 34.8584, lng: 136.8054, source: "機場" }));
+        .filter(ap => AIRPORT_XY[ap.iata])
+        .map(ap => ({ name: `${ap.zh} (${ap.iata})`, detail: `${ap.country} ${ap.city} · ${ap.en}`, lat: AIRPORT_XY[ap.iata][0], lng: AIRPORT_XY[ap.iata][1], source: "機場" }));
 
       const queryWithContext = locationHint && !qLower.includes(locationHint.toLowerCase())
         ? `${normalizedQuery} ${locationHint}`
@@ -5722,8 +5732,8 @@
           const nx = list[i + 1];
           if (nx) {
             const gap = toMin(nx.start) - en;
-            const est = estimateTransitMin(calcDistanceKm(e, nx), e.transitMode || "transit");
-            if (gap >= 20 && est > 0) items.push({ move: est, st: en, en: en + Math.max(25, Math.min(est, gap)) });
+            const est = routeMinutes(e, nx);
+            if (est > 0) items.push({ move: est, st: en, en: en + est });
           }
         });
         // 重疊的行程並排顯示
@@ -5813,7 +5823,7 @@
                   const nextEv = dayEvents[idx + 1];
                   const km = nextEv ? calcDistanceKm(ev, nextEv) : 0;
                   const modeKey = ev.transitMode || "transit";
-                  const estMin = nextEv ? estimateTransitMin(km, modeKey) : 0;
+                  const estMin = nextEv ? routeMinutes(ev, nextEv) : 0;
                   const usedPass = ev.passId ? passesList.find(p => p.id === ev.passId) : null;
                   const passSt = usedPass ? getPassStatusForDate(usedPass, ev.date) : null;
                   const evEndTime = ev.durationMin > 0 ? addMinutesToTime(ev.start, ev.durationMin) : ev.start;
@@ -5875,8 +5885,10 @@
                         <div class="timeline-transit-gutter" aria-hidden="true"></div>
                         <div class="transit-connector">
                         <div class="tr-line">
-                          <details><summary>${(TRANSIT_MODES.find(t => t.key === modeKey) || TRANSIT_MODES[0]).shortLabel} ${estMin} 分・${km} km <b>▾</b></summary>
+                          <details><summary>${(TRANSIT_MODES.find(t => t.key === modeKey) || TRANSIT_MODES[0]).shortLabel} ${routeLabel(ev,nextEv)} ${estMin} 分・約 ${km} km <b>▾</b></summary>
                         <div>往 ${nextEv.title}</div>
+                        ${routeManual(ev,nextEv)?.note ? `<div>${routeText(routeManual(ev,nextEv).note)}</div>` : ""}
+                        ${routeButton(ev,nextEv)}
                         <div class="transit-modes-row">
                             
                             ${TRANSIT_ROW_ORDER.map(mKey => {
@@ -7702,7 +7714,7 @@
         const km = calcDistanceKm(from, to);
         const modeKey = from.transitMode || "transit";
         const modeObj = TRANSIT_MODES.find(m => m.key === modeKey) || TRANSIT_MODES[0];
-        const min = estimateTransitMin(km, modeKey);
+        const min = routeMinutes(from, to);
         segments.push({ idx: i, from, to, km, min, modeObj });
       }
 
@@ -7953,8 +7965,9 @@
               <div style="border:2px solid var(--ink);border-radius:13px;padding:9px 11px;background:var(--yellow-soft);display:flex;flex-direction:column;gap:6px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:0.8rem;font-weight:900;">
                   <span>第 ${seg.idx + 1} 段：${seg.from.title} ➔ ${seg.to.title}</span>
-                  <span>${seg.modeObj.label} · 預估 ${seg.min} 分鐘 · 約 ${seg.km} km</span>
+                  <span>${seg.modeObj.label} · ${routeLabel(seg.from,seg.to)} ${seg.min} 分鐘 · 約 ${seg.km} km</span>
                 </div>
+                ${routeButton(seg.from,seg.to)}
                 <div class="transit-modes-row">
                   ${TRANSIT_MODES.map(m => `
                     <button type="button" class="mode-chip-btn ${seg.modeObj.key === m.key ? "active" : ""}" data-rmap-seg-mode="${seg.from.id}:${m.key}">${m.label}</button>
@@ -10022,6 +10035,100 @@
     /* =========================================================================
        12. 主渲染進入點
        ========================================================================= */
+// ===== V5 免費交通查詢：只於點擊時呼叫，API 結果留在彈窗 =====
+function routeText(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function routeCountry(){
+ const m=TRIP_DATA.meta||{}, c=String(m.country||"").trim();
+ if(/日本|Japan/i.test(c))return "JP";
+ if(/韓國|韩国|South Korea|Korea|한국/i.test(c))return "KR";
+ return !c&&["JP","KR"].includes(m.countryIso)?m.countryIso:"";
+}
+function routeSig(a,b){return JSON.stringify([a.id,b.id,a.date,b.date,a.start,a.durationMin,b.start,a.lat,a.lng,b.lat,b.lng,a.transitMode||"transit",routeCountry()]);}
+function routeManual(a,b){
+ const r=a?.routePlanV5;
+ return r&&b&&r.signature===routeSig(a,b)&&Number.isFinite(r.minutes)&&r.minutes>=0?r:null;
+}
+function routeMinutes(a,b){return routeManual(a,b)?.minutes??estimateTransitMin(calcDistanceKm(a,b),a.transitMode||"transit");}
+function routeLabel(a,b){return routeManual(a,b)?"自訂":"概估";}
+function routeButton(a,b){return a.date===b.date?'<button type="button" class="btn btn-sm route-v5-btn" data-route-v5-from="'+routeText(a.id)+'" data-route-v5-to="'+routeText(b.id)+'">查詢轉乘／交通時間</button>':"";}
+function routeDeparture(a){
+ const date=new Date(a.date+"T"+(a.start||"09:00")+":00+09:00");
+ date.setTime(date.getTime()+Number(a.durationMin||0)*60000+9*3600000);
+ return date.toISOString().slice(0,16);
+}
+function routeLocalTime(x){if(!x)return "";const d=new Date(x);if(!Number.isFinite(d.getTime()))return String(x).slice(0,16);return new Intl.DateTimeFormat("zh-TW",{timeZone:"Asia/Tokyo",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(d);}
+function routeExternal(a,b){
+ return "https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(a.placeName||a.title)+"&destination="+encodeURIComponent(b.placeName||b.title)+"&travelmode=transit";
+}
+function openRouteV5(a,b){
+ const tripId=TRIP_DATA.id, sig=routeSig(a,b), existing=routeManual(a,b), country=routeCountry(), dep=routeDeparture(a), autoMode=a.transitMode==="walk"?"walk":["car","taxi"].includes(a.transitMode)?"drive":"transit";
+ const coord = x=>Number.isFinite(Number(x))&&x!==null&&x!==""?Number(x):"";
+ const current=()=>TRIP_DATA.id===tripId&&TRIP_DATA.events.some(e=>e.id===a.id)&&TRIP_DATA.events.some(e=>e.id===b.id)&&routeSig(TRIP_DATA.events.find(e=>e.id===a.id),TRIP_DATA.events.find(e=>e.id===b.id))===sig;
+ openModal('<h3 style="margin:0 28px 12px 0">交通路線查詢</h3>'+
+ '<div class="route-v5-card"><b>'+routeText(a.title)+' → '+routeText(b.title)+'</b><div>當地預計出發：'+routeText(dep.replace("T"," "))+'（UTC+9）</div><div>現有行程：'+routeLabel(a,b)+' '+routeMinutes(a,b)+' 分鐘</div></div>'+
+ '<div class="route-v5-card"><label>資料來源</label><select id="rvProvider" class="input-box"><option value="local">'+(country==="JP"?"日本 NAVITIME":country==="KR"?"韓國 Kakao Maps":"此國家未整合")+'</option><option value="google">Google Routes（選填／須開通計費）</option></select>'+
+ '<label>交通方式</label><select id="rvMode" class="input-box"><option value="transit">公共交通＋步行</option><option value="walk">步行</option><option value="drive">開車</option></select>'+
+ '<details><summary>確認座標（經緯度不正確會影響查詢）</summary><div class="route-v5-coords"><label>起點緯度<input type="number" step="any" class="input-box" id="rvLatA" value="'+routeText(coord(a.lat))+'"></label><label>起點經度<input type="number" step="any" class="input-box" id="rvLngA" value="'+routeText(coord(a.lng))+'"></label><label>終點緯度<input type="number" step="any" class="input-box" id="rvLatB" value="'+routeText(coord(b.lat))+'"></label><label>終點經度<input type="number" step="any" class="input-box" id="rvLngB" value="'+routeText(coord(b.lng))+'"></label></div><small>此處修改僅用於本次查詢，若地點錯誤需另行編輯原本行程。</small></details>'+
+ '<button class="btn btn-green" type="button" id="rvSearch">查詢交通</button><div id="rvResult" aria-live="polite" style="font-size:.82rem"></div>'+
+ '<a target="_blank" rel="noopener noreferrer" href="'+routeText(routeExternal(a,b))+'">用 Google 地圖另外核對 ↗</a></div>'+
+ '<div class="route-v5-card"><b>自己的交通時間（可同步給旅伴）</b><small>依官方班次、預約或自己的安排輸入；不會自動覆蓋行程。</small><label>移動時間（分鐘）</label><input type="number" class="input-box" id="rvManual" min="0" max="10080" step="1" value="'+(existing?existing.minutes:"")+'" placeholder="自行輸入">'+
+ '<label>備註（班次、轉乘、車票等）</label><textarea class="input-box" id="rvNote" maxlength="500" rows="2">'+routeText(existing?.note||"")+'</textarea><div style="display:flex;flex-wrap:wrap;gap:6px"><button type="button" class="btn btn-green" id="rvSave">儲存自訂時間</button><button type="button" class="btn" id="rvClear">恢復概估</button></div><small>不會自動更改下一個行程的出發時間。若前後地點、時間或交通方式改變，舊的自訂時間會失效。</small></div>');
+ const el=id=>document.getElementById(id);
+ el("rvMode").value=autoMode;
+ el("rvSave").onclick=()=>{
+   if(!current())return showToast("行程已變更，請重新開啟");
+   const n=el("rvManual").valueAsNumber;if(!Number.isInteger(n)||n<0||n>10080)return showToast("請輸入有效的分鐘數");
+   const snap=cloneDeep(MULTI_STORE), source=TRIP_DATA.events.find(e=>e.id===a.id);
+   source.routePlanV5={signature:sig,minutes:n,note:el("rvNote").value.trim()};
+   saveStore(true,snap);closeModal();renderAll();showToast("已儲存自己的交通時間");
+ };
+ el("rvClear").onclick=()=>{
+   if(!current())return showToast("行程已變更，請重新開啟");
+   const snap=cloneDeep(MULTI_STORE);delete TRIP_DATA.events.find(e=>e.id===a.id).routePlanV5;
+   saveStore(true,snap);closeModal();renderAll();showToast("已恢復概估");
+ };
+ el("rvSearch").onclick=async()=>{
+   const output=el("rvResult"), btn=el("rvSearch"), p=el("rvProvider").value, mode=el("rvMode").value;
+   output.textContent="";
+   if(!country)return output.textContent="目前僅支援日本和韓國，其他地區可手動設定。";
+   const s=readLS(SHARE_KEY);
+   if(!s?.url||!s?.token)return output.textContent="請先建立或加入已核准的 Supabase 共享行程，才能使用受保護的交通 API。";
+   const from={lat:el("rvLatA").valueAsNumber,lng:el("rvLngA").valueAsNumber},to={lat:el("rvLatB").valueAsNumber,lng:el("rvLngB").valueAsNumber};
+   if(![from.lat,from.lng,to.lat,to.lng].every(Number.isFinite))return output.textContent="請確認起點、終點座標。";
+   btn.disabled=true;output.textContent="查詢中…";
+   try{
+     const headers={apikey:s.key,"Content-Type":"application/json"};
+     if(s.key.startsWith("eyJ"))headers.Authorization="Bearer "+s.key;
+     const res=await fetch(s.url+"/functions/v1/travel-route",{method:"POST",headers,cache:"no-store",body:JSON.stringify({room:s.room,token:s.token,country,from,to,mode,departure:dep,provider:p}),signal:AbortSignal.timeout(22000)});
+     const body=await res.json();
+     if(!res.ok)throw new Error(body.error||("後端錯誤 "+res.status));
+     if(!current()||!output.isConnected)return;
+     if(!body.routes?.length){output.textContent="未找到可用路線；請使用外部地圖、官方時刻表或手動設定。";return;}
+     let list=body.routes.slice(), sort="fast";
+     const quality=body.quality==="scheduled_prediction"?"指定日期的班次預測（仍須核對）":"交通估算（不是正式班次）";
+     const provider={navitime:"NAVITIME",kakao:"Kakao Maps",google:"Google Maps"}[body.provider]||"交通 API";
+     const render=()=>{
+       const cmp=(a,b)=>sort==="cheap"?(a.fare??Infinity)-(b.fare??Infinity)||a.minutes-b.minutes:sort==="easy"?(a.transfers??Infinity)-(b.transfers??Infinity)||a.minutes-b.minutes:a.minutes-b.minutes;
+       output.innerHTML='<p><b>'+routeText(provider)+'｜'+routeText(quality)+'</b></p><div class="route-v5-sort"><button type="button" class="btn btn-sm" data-rvsort="fast">最快</button><button type="button" class="btn btn-sm" data-rvsort="cheap">最低票價</button><button type="button" class="btn btn-sm" data-rvsort="easy">最少轉乘</button></div>'+
+       list.slice().sort(cmp).map((r,i)=>{
+         const depart=new Date(dep+":00+09:00"), arrival=new Date(depart.getTime()+r.minutes*60000), next=new Date(b.date+"T"+b.start+":00+09:00"), slack=Math.floor((next-arrival)/60000);
+         return '<div class="route-v5-card"><b>方案 '+(i+1)+'｜'+routeText(r.minutes)+' 分鐘</b><div>'+ (r.distance!=null?routeText((r.distance/1000).toFixed(1))+' km · ':"")+(r.fare!=null?routeText(r.currency+" "+r.fare):"票價未提供")+' · '+(r.transfers!=null?routeText(r.transfers)+" 次轉乘":"轉乘次數未提供")+'</div>'+
+         '<div>依行程時間推算抵達：'+routeText(routeLocalTime(arrival.toISOString()))+'</div><div style="color:'+(slack<0?"#B03A2E":"var(--ink-soft)")+'">'+(slack<0?"可能晚於下一個行程 "+Math.abs(slack)+" 分鐘":"距下一個行程約 "+slack+" 分鐘")+'</div>'+
+         (r.steps||[]).map(st=>'<div class="route-v5-leg"><b>'+routeText(st.mode)+'</b> '+routeText(st.name)+(st.minutes!=null?" · "+routeText(st.minutes)+" 分":"")+(st.from||st.to?'<br>'+routeText(st.from||"")+' → '+routeText(st.to||""):"")+(body.quality==="scheduled_prediction"&&(st.departure||st.arrival)?'<br>'+routeText(routeLocalTime(st.departure))+" → "+routeText(routeLocalTime(st.arrival)):"")+'</div>').join("")+'</div>';
+       }).join("")+'<small>結果僅供本次查詢，不會寫入共享資料庫；票價可能不含所有加價與優惠。</small>';
+       output.querySelectorAll("[data-rvsort]").forEach(x=>{x.classList.toggle("btn-green",x.dataset.rvsort===sort);x.onclick=()=>{sort=x.dataset.rvsort;render();};});
+     };
+     render();
+   }catch(e){if(output.isConnected)output.textContent=e.name==="TimeoutError"?"查詢逾時，請稍後重試":"查詢未成功："+String(e.message||"請檢查網路及設定");}
+   finally{if(btn.isConnected)btn.disabled=false;}
+ };
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-route-v5-from]");if(!t)return;
+ const a=TRIP_DATA.events.find(x=>x.id===t.dataset.routeV5From),b=TRIP_DATA.events.find(x=>x.id===t.dataset.routeV5To);
+ if(a&&b)openRouteV5(a,b);
+});
+
     function renderAll() {
       renderHeader();
       renderBottomNav();
