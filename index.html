@@ -3242,6 +3242,269 @@ body select:not([multiple]):not([size]),body select[size="1"]{
 #eventEditorForm textarea#evPlaceAddrInp{display:block;min-height:41px;max-height:10em;line-height:1.48;padding:8px 11px;box-sizing:border-box;resize:vertical;overflow-wrap:anywhere;white-space:pre-wrap}
 #rowsImport #rowsSetup{overflow-wrap:anywhere}
 
+/* Keep the day controls on the existing summary row, including on a small phone. */
+#calendarPanelBox .day-summary-strip{grid-template-columns:auto minmax(0,1fr) auto auto}
+#calendarPanelBox .day-summary-strip .ds-title{min-width:0;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}
+.day-move-trigger{grid-column:4;grid-row:1;display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:39px;border:1px solid #b4c8a9;border-radius:22px;background:#e9f2df;color:#345437;font:inherit;font-weight:750;font-size:.81rem;white-space:nowrap;cursor:pointer;padding:5px 10px}
+.day-move-trigger:active{background:#d6e8ca}
+#dayMoveForm{overflow-wrap:anywhere}
+#dayMoveForm .adjust-options button{min-height:43px;gap:5px;font-weight:750}
+#dayMoveForm .adjust-pair label>span{font-weight:550;color:#736654;float:right;margin-right:3px}
+#dayMoveForm .adjust-pair select{font-size:.87rem;min-height:44px;padding-inline:8px 28px!important}
+#dayMoveForm [data-day-plan]>p{font-size:.81rem;line-height:1.45;color:#635649;margin:6px 0 8px}
+#dayMoveForm .day-transfer{border-radius:15px;overflow:hidden;background:#f1f5eb;color:#35543e;margin:0 0 9px}
+#dayMoveForm .day-transfer:nth-of-type(2){background:#edf3f8;color:#355871}
+#dayMoveForm .day-transfer header{position:static;display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px 12px;background:#dce9d3;font-size:.9rem}
+#dayMoveForm .day-transfer:nth-of-type(2) header{background:#d9e8f2}
+#dayMoveForm .day-transfer b{font-size:.8rem;white-space:nowrap}
+#dayMoveForm .day-transfer p{margin:0;padding:10px 12px;font-size:.82rem}
+#dayMoveForm ul{margin:0;padding:4px 12px 6px;list-style:none}
+#dayMoveForm li{display:flex;align-items:baseline;gap:9px;padding:4px 0;color:#3d3229;font-size:.86rem;line-height:1.45;font-weight:650}
+#dayMoveForm li+li{border-top:1px dashed #7e867047}
+#dayMoveForm li span{min-width:0;flex:1}
+#dayMoveForm time{color:#665b4a;font-size:.8rem;font-weight:550;font-variant-numeric:tabular-nums;flex:0 0 3.1em}
+#dayMoveForm details{border-radius:13px;margin:9px 0;background:#f4efe6;color:#675444}
+#dayMoveForm summary{font-size:.84rem;font-weight:750;padding:10px 12px;cursor:pointer;min-height:42px}
+#dayMoveForm small{font-size:.75rem;font-weight:550}
+#dayMoveForm summary small{display:inline-block;margin-left:9px}
+#dayMoveForm .day-warnings{background:#fff0da;color:#834424}
+#dayMoveForm .day-warnings summary{padding-bottom:6px}
+#dayMoveForm .day-warnings ul{padding-top:0}
+#dayMoveForm .day-warnings li{font-size:.8rem;color:#713f28;font-weight:550}
+#dayMoveForm .adjust-submit{position:sticky;bottom:-1px;z-index:2;padding:9px 0 6px;background:var(--paper,#fffdf8);margin:4px 0 0;flex-wrap:wrap}
+#dayMoveForm .adjust-submit button{min-height:44px;flex:1;padding:6px 8px;white-space:nowrap}
+#dayMoveForm .adjust-submit [type=submit]{flex:1.6}
+@media(max-width:405px){
+ .day-move-trigger{padding:4px 8px;gap:3px}
+ .day-move-trigger svg{display:none}
+ #dayMoveForm .adjust-pair select{font-size:.82rem;padding-inline-start:6px!important}
+}
+@media(max-width:359px){
+ #calendarPanelBox .day-summary-strip:has([data-move-day]) .ds-count{display:none}
+ #dayMoveForm .adjust-pair{gap:5px}
+ #dayMoveForm .adjust-pair select{font-size:.75rem}
+}
+@media(max-width:440px){
+ html:is(.font-xl,.font-xxl) #dayMoveForm .adjust-pair{grid-template-columns:minmax(0,1fr)}
+}
+
+
+#dayMoveForm .adjust-options{grid-template-columns:repeat(auto-fit,minmax(26%,1fr));gap:5px}
+#dayMoveForm .adjust-options button{font-size:.84rem;letter-spacing:0;padding-inline:3px}
+#dayMoveForm .rotation-path{color:#3a5948;font-size:.9rem;font-weight:750;margin:10px 0 2px;line-height:1.65;text-wrap:pretty}
+#dayMoveForm .adjust-submit{box-shadow:0 18px 0 var(--card-white,#fffdf8);background:var(--card-white,#fffdf8)}
+#dayMoveForm .day-warnings ul{max-height:25vh;overflow-y:auto}
+.day-reviews{margin-block:10px;background:#fffaed;padding:11px 13px;border:1px solid #e6d0a8;border-radius:15px}
+.day-reviews h3{font-size:.95rem;color:#804425;margin:0}
+.day-reviews article{margin-top:10px;border-top:1px dashed #e1c898;padding-top:7px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 10px}
+#calendarPanelBox .day-reviews article button{font:inherit;border:0;box-shadow:none;white-space:normal;overflow-wrap:anywhere;font-weight:700;line-height:1.4;min-height:36px}
+#calendarPanelBox .day-reviews [data-pick-day]{color:#443932;background:none;text-align:left;padding:0;font-size:.86rem}
+#calendarPanelBox .day-reviews [data-review-open]{grid-row:1/3;grid-column:2;background:#e4efdb;color:#375439;border-radius:24px;min-height:42px;padding:8px 12px;font-size:.82rem}
+.day-reviews article span{color:#865033;font-size:.8rem;font-weight:550}
+#calendarPanelBox .timeline-card .day-review-note{background:#fff2d9;color:#854420;border:0;font:inherit;font-size:.79rem;font-weight:750;display:flex;width:100%;text-align:left;align-items:center;justify-content:space-between;gap:4px;padding:6px 9px;border-radius:9px;margin-top:6px;cursor:pointer;white-space:normal;line-height:1.4;min-height:36px}
+.day-review-note span{font-size:.73rem;font-weight:600}
+.review-modal .adjust-origin>div+div{padding-top:6px}
+.review-modal small{display:block;color:#704627;font-weight:550}
+#calendarPanelBox .day-summary-strip .ds-title{font-weight:700;color:#534336;text-wrap:pretty}
+#calendarPanelBox .timeline-card .card-kicker{column-gap:6px}
+#calendarPanelBox .booking-chip{flex:none;display:inline-block;font-size:.73rem;padding:3px 7px;border-radius:7px;font-weight:750;white-space:nowrap;line-height:1.4;letter-spacing:0}
+.booking-chip.booked{color:#326046;background:#e6f1df}
+.booking-chip.cancelled{color:#92372a;background:#fbe5e0}
+.booking-chip.unbooked{color:#83521c;background:#fff0d2}
+#calendarPanelBox .timeline-card .essentials.compact-facts{display:flex;flex-flow:row wrap;align-items:baseline;gap:5px 15px;padding-top:7px;margin-top:6px}
+#calendarPanelBox .compact-facts .info-line{display:contents}
+#calendarPanelBox .timeline-card .compact-facts .info-pair{flex:0 1 auto;max-width:100%;min-width:0;display:flex;gap:5px;align-items:baseline;flex-direction:row;line-height:1.45}
+#calendarPanelBox .compact-facts dt{font-size:.75rem;color:#796755;line-height:1.45}
+#calendarPanelBox .compact-facts dd{font-size:.825rem;line-height:1.45;font-weight:720;overflow-wrap:anywhere;white-space:normal}
+@container (max-width:315px){
+ #calendarPanelBox .timeline-card .card-kicker:has(.booking-chip){gap:4px}
+ #calendarPanelBox .card-kicker:has(.booking-chip) :is(.booking-chip,.ev-cat){font-size:.72rem;padding:3px 5px}
+ #calendarPanelBox .card-kicker:has(.booking-chip) .time-prefix{display:none}
+}
+@container (max-width:245px){
+ #calendarPanelBox .card-kicker:has(.booking-chip) .card-stay-time{font-size:.7rem}
+}
+#passEditorForm{gap:11px;grid-template-columns:minmax(0,1fr)}
+#passEditorForm .form-row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+#passEditorForm .form-row-2:has([name=payer]){grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+#passEditorForm .form-group{min-width:0;gap:5px}
+#passEditorForm .cur-wrap{flex:0 0 auto}
+#passEditorForm .form-group:not(.finding-currency) .cur-find{display:none}
+#passEditorForm .pass-currency-label{display:flex;align-items:center;justify-content:space-between;gap:3px}
+#passCurrencySearch{font:inherit;font-size:.74rem;line-height:1.5;font-weight:650;color:#315d50;text-decoration:underline;cursor:pointer;border:0;background:none;padding:6px;margin:-6px 0}
+#passEditorForm .form-group label{font-size:.8rem;line-height:1.4;color:#504336}
+#passEditorForm .pass-rule{font-size:.72rem;line-height:1.4;font-weight:550;color:#756351;margin-top:-5px}
+#passEditorForm .input-box{width:100%;min-width:0;font-size:.86rem;min-height:43px;padding:8px;border-width:1.7px}
+#passEditorForm .pass-amounts .form-group>div{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(43px,.52fr);gap:4px!important}
+#passEditorForm .pass-amounts .input-box{width:100%!important;text-align:center;padding-inline:3px;appearance:textfield;-moz-appearance:textfield}
+#passEditorForm .pass-amounts input::-webkit-inner-spin-button{appearance:none}
+#passEditorForm input[name$=Qty]{background:#eef4e6;border-color:#8aa17c}
+#eventEditorForm .cat-extra[data-cat=spot]{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:start}
+#eventEditorForm .cat-extra[data-cat=spot]>.form-group:has([name=x_spot_bookNo]){grid-column:1}
+#eventEditorForm .cat-extra[data-cat=spot]>.form-group.doc-control{grid-column:2}
+#eventEditorForm .cat-extra[data-cat=spot]>.spot-voucher-photo{grid-column:1/-1;min-width:0}
+#eventEditorForm .spot-voucher-photo .field-actions{margin-top:0}
+#calendarPanelBox #winterRoutes>div{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding-bottom:8px}
+#calendarPanelBox #winterRoutes button[data-journey]{display:grid;grid-template-columns:3em minmax(0,1fr) auto;align-items:center;gap:6px;white-space:normal;min-width:0;text-align:left;line-height:1.5;padding:9px 8px;border-radius:13px;height:auto}
+#calendarPanelBox #winterRoutes button[data-journey] :is(span,small,em,b){position:static;white-space:normal;min-width:0;max-width:none;overflow-wrap:anywhere;line-height:1.5}
+#calendarPanelBox #winterRoutes button[data-journey] em{text-align:right;white-space:nowrap;font-weight:750}
+#calendarPanelBox #winterRoutes button[data-journey] small{margin-top:3px;color:#766755}
+@media(max-width:640px){
+ #calendarPanelBox #winterRoutes button[data-journey]{grid-template-columns:auto minmax(0,1fr);row-gap:2px}
+ #calendarPanelBox #winterRoutes [data-journey] b{grid-area:1/1}
+ #calendarPanelBox #winterRoutes [data-journey] em{grid-area:1/2}
+ #calendarPanelBox #winterRoutes [data-journey] span{grid-area:2/1/3/3}
+}
+#emStayCard>header{min-width:0;display:flex;gap:6px}
+#emStayCard>header>strong{font-weight:800;line-height:1.32;font-size:.93rem}
+#emStayCard .em-day{display:flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
+#emStayCard .em-day select{width:5.6rem;min-height:40px;font-size:.86rem;padding-block:6px;padding-inline-start:10px}
+#emStayCard .em-day .stay-today{font-size:.8rem;padding:5px 9px;min-height:40px}
+#backToTop{position:fixed;right:max(14px,calc((100vw - 760px)/2 + 12px));bottom:calc(80px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1.5px solid #4c4334;background:#fcf9ef;color:#43392f;box-shadow:0 3px 0 #4e423a4a;display:grid;place-items:center;cursor:pointer;z-index:52}
+#backToTop[hidden],body:has(.modal-backdrop.open) #backToTop{display:none}
+#placePicker button,#evPlaceAc [data-fallback-picker]{font:inherit;cursor:pointer;color:#30573c;font-weight:730;border:0}
+#evPlaceAc .no-match{padding:9px 12px;font-size:.82rem;color:#56432f;line-height:1.55}
+.picker-head{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#evPlaceAc .no-match>div{margin-top:7px}
+#evPlaceAc [data-fallback-picker],#placePicker [data-close-picker]{border-radius:20px;background:#dfedd6;padding:6px 12px;min-height:40px;font-size:.8rem}
+#placePicker{background:#fffefb;border-radius:14px;border:1px solid #9cb8c5;padding:10px 12px;font-size:.85rem}
+#placePicker small{font-size:.75rem;line-height:1.5;display:block;color:#735b4c}
+#placePicker [data-close-picker]{background:#f4f0e6;color:#655039}
+#placePicker [data-google-list]{max-height:min(39vh,330px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;line-height:1.55;font-weight:550}
+#placePicker [data-google-pick]{display:block;background:white;width:100%;padding:10px 6px;text-align:left;border-bottom:1px solid #e2ddd4;white-space:normal}
+#placePicker [data-google-pick]:is(:hover,:focus){background:#f1f6ef}
+#placePicker [data-google-pick] span{display:block;font-size:.82rem;font-weight:500;color:#544737}
+#placePicker .maps-credit{font:500 12px/1.7 Arial,sans-serif;color:#474747;text-align:right;padding:6px}
+@media(max-width:355px){
+ #dayMoveForm .adjust-options button{font-size:.765rem}
+ #passEditorForm .form-row-2{gap:6px}
+ #emStayCard>header>strong{font-size:.82rem}
+ #emStayCard .em-day select{width:5rem}
+ #emStayCard .em-day .stay-today{padding-inline:6px}
+}
+
+/* Keep the day rail fully scrollable until the user holds a date. */
+#calendarPanelBox .multi-card-trigger,.day-hold button,.em-outside button{
+ display:inline-flex;align-items:center;justify-content:center;border-radius:22px;min-height:40px;
+ padding:5px 10px;font:inherit;font-size:.81rem;font-weight:750;cursor:pointer;
+ background:#fff9e9;border:1px solid #d6bc86;color:#684d28;white-space:nowrap
+}
+#calendarPanelBox .multi-card-trigger{grid-area:1/3}
+#calendarPanelBox .day-node-item{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#calendarPanelBox .day-node-item.hold-source{background:#e3edd6;box-shadow:inset 0 0 0 2px #7e9a75}
+#calendarPanelBox .day-node-item.hold-over{background:#ffe9a4;box-shadow:inset 0 0 0 2px #bc8e44;transform:translateY(-2px)}
+#calendarPanelBox .day-node-item.hold-source .day-node-dot{background:#58714d}
+#calendarPanelBox .day-node-item.hold-over .day-node-dot{background:#ffe096}
+#calendarPanelBox .choosing-day .day-node-item{cursor:grab}
+.day-hold:not([hidden]){display:flex;gap:5px;align-items:center;margin:0 0 8px;padding:6px;background:#eef4e5;border:1px solid #c3d9b5;border-radius:15px}
+.day-hold>span{font-weight:760;color:#39533d;line-height:1.38;flex:1;min-width:0;font-size:.82rem;padding-left:5px}
+.day-hold button{background:#fffdf7;border-color:#dfd6c9;min-height:40px;padding-inline:8px}
+.day-hold [data-hold-calendar]{background:#476044;color:#fff;border-color:#476044}
+#emStayCard .em-day .stay-today{display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;color:#31563e;background:#fffefa}
+#emStayCard .em-day .stay-today[aria-pressed=true]{border-color:#456044;background:#456044;color:white}
+.em-outside{color:#5f4d37;line-height:1.55;font-size:.86rem;}
+.em-outside button{display:flex;margin-top:7px}
+.parked-alert{color:#8e4428;font-weight:670}
+@media(max-width:385px){
+ #calendarPanelBox .day-summary-strip{grid-template-columns:auto 1fr auto auto;gap:3px 6px}
+ #calendarPanelBox .day-summary-strip .ds-title{grid-row:2;grid-column:1/-1;text-align:left;padding:0 4px}
+ #calendarPanelBox .multi-card-trigger{padding-inline:8px}
+ #calendarPanelBox .day-move-trigger{padding-inline:8px}
+}
+@media(max-width:360px){#emStayCard{padding:9px}#emStayCard>header{gap:3px}#emStayCard .em-day{gap:4px}}
+/* The calendar shows all trip dates. The preview focuses on the changed rows. */
+.shift-sheet .move-from,.batch-review{display:grid;gap:4px;min-width:0;line-height:1.48;color:#3a573e;
+ padding:10px 12px;background:#eaf1df;border-radius:13px;font-size:.92rem;overflow-wrap:anywhere}
+.move-from span{font-weight:550;color:#554b3b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.83rem}
+.shift-sheet .move-dates{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px;margin-top:12px}
+.shift-sheet .move-dates button{display:grid;justify-items:center;min-width:0;align-content:center;min-height:55px;
+ padding:6px 1px;border-radius:13px;background:#fffdf7;color:#392e22;border:1px solid #d8cbb8;
+ font:inherit;font-weight:760;line-height:1.4;font-variant-numeric:tabular-nums}
+.move-dates button b{font-size:.89rem}
+.shift-sheet .move-dates button small{font-size:.71rem;font-weight:600;color:#796a57}
+.shift-sheet .move-dates button:disabled,.shift-sheet .move-dates button:disabled small{color:#7b7367;background:#f1eee7;cursor:default;opacity:1}
+.shift-sheet .move-dates button.move-source,.shift-sheet .move-dates button.move-source small{color:#fff;background:#496145;border-color:#496145}
+.shift-sheet .move-dates button:enabled:is(:hover,:active){background:#fee9ab;border-color:#c2a66a}
+.shift-sheet .move-hint{color:#78664e;line-height:1.5;font-size:.79rem;font-weight:560;margin:8px 0 4px}
+#dayMoveForm .adjust-options{grid-template-columns:repeat(2,minmax(0,1fr));margin:4px 0 8px}
+#dayMoveForm .adjust-options button{border-radius:24px;font-size:.9rem}
+#dayMoveForm .rotation-path{font-size:.82rem;font-weight:700;padding:8px 10px;background:#edf2e5;border-radius:12px;margin-top:4px}
+.move-labels,.move-sides{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 31px;align-items:center;gap:4px}
+.move-labels{color:#7c6a56;font-size:.79rem;font-weight:740;margin:12px 9px 6px;text-align:center}
+.move-labels span:last-child{grid-column:3}
+.shift-sheet .move-row{border-radius:14px;margin:6px 0;padding:5px 8px 3px;background:#f5f2e9;--from:#534633}
+.shift-sheet .move-sides button{background:transparent;font:inherit;font-size:.9rem;border:none;border-radius:10px;font-weight:740;padding:4px 1px;color:var(--from);min-height:37px}
+.shift-sheet .move-sides button span{color:#856e5b}
+.shift-sheet .move-sides button:nth-of-type(2){color:#315639;background:#dcebcf}
+.shift-sheet .move-sides svg{color:#637a51}
+.shift-sheet .move-sides button[data-remove-step]{font-size:1.16rem;font-weight:600;color:#825343}
+#dayMoveForm .move-row .day-transfer{background:none;margin:0;color:#5f5349}
+#dayMoveForm .move-row .day-transfer summary{display:flex;align-items:center;gap:5px;list-style:none;padding:4px 3px;font-size:.84rem;min-height:36px;line-height:1.45}
+.move-row summary::-webkit-details-marker{display:none}
+.move-row summary::before{content:"▸";font-size:.78rem;color:#776851}
+.move-row details[open] summary::before{content:"▾"}
+.move-row summary span{white-space:nowrap;text-overflow:ellipsis;min-width:0;overflow:hidden;flex:1}
+.move-row summary small{color:#776851;white-space:nowrap}
+#dayMoveForm .move-row ul{padding:4px 7px 8px}
+#dayMoveForm [data-add-day]{font:inherit;font-weight:750;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 12px;width:100%;padding:7px 5px;border:1.5px dashed #a8bba0;border-radius:14px;min-height:42px;color:#335a39;background:#f8fbf3;margin:9px 0}
+#dayMoveForm [data-add-day] span{font-size:.77rem;font-weight:570}
+#dayMoveForm .day-warnings ul,#cardMoveForm .day-warnings ul{max-height:none;overflow:visible}
+#dayMoveForm .day-warnings li,#cardMoveForm .day-warnings li{display:block;line-height:1.55;padding-block:5px}
+#cardMoveForm{overflow-wrap:anywhere}
+.batch-tools{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;gap:5px;color:#574a3b;font-weight:680}
+.batch-tools button{border:1px solid #c8d7bb;background:#eff4e8;color:#3a593e;min-height:40px;border-radius:22px;font:inherit;font-weight:740;padding:5px 12px}
+.batch-list{display:grid;gap:6px}
+.batch-list label{cursor:pointer;display:flex;align-items:center;gap:9px;padding:10px 9px;border-radius:14px;min-height:52px;border:1px solid #ded4c6;background:#fffcf6;line-height:1.42;font-size:.9rem;font-weight:700}
+.batch-list label:has(input:checked){background:#ebf3df;border-color:#88a278}
+.batch-list input{flex-shrink:0;width:21px;height:21px;margin:0;accent-color:#506a48}
+.batch-list label>span{min-width:0;flex:1}
+.batch-list .booking-chip{font-size:.73rem;margin-left:5px;border-radius:6px;padding:3px 5px;display:inline-block;white-space:nowrap}
+.batch-list time,.batch-review time{color:#71624f;font-size:.8rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.batch-review ul{margin:0;padding:0;list-style:none;color:#4a4138}
+.batch-review li{display:flex;gap:8px;align-items:baseline;line-height:1.5;padding:5px 0;font-size:.86rem}
+#cardMoveForm .adjust-submit{position:sticky;bottom:-1px;background:var(--card-white,#fffdf8);padding:8px 0 6px;margin:5px 0 0;box-shadow:0 18px 0 var(--card-white,#fffdf8);z-index:2}
+#cardMoveForm .adjust-submit button{flex:1;min-height:44px;min-width:0;padding:7px 5px;white-space:normal}
+#cardMoveForm .adjust-submit button[type=submit]{flex:1.6}
+#cardMoveForm details{background:#f3eee4;color:#70614e;margin:8px 0;border-radius:12px}
+#cardMoveForm details summary{padding:10px;cursor:pointer;font-size:.81rem;font-weight:750}
+#cardMoveForm details summary small{display:block;font-size:.75rem;margin:4px 0 0;font-weight:560}
+#cardMoveForm details ul{list-style:none;padding:0 10px 8px;margin:0}
+#cardMoveForm details li{display:flex;gap:8px;align-items:baseline;font-size:.8rem;line-height:1.5;padding:4px 0}
+#cardMoveForm details li span{flex:1}
+#cardMoveForm .day-warnings{color:#844120;background:#fff0da}
+@media(max-width:355px){
+ .shift-sheet .move-sides button,.shift-sheet .move-dates button b{font-size:.8rem}
+ .move-labels,.move-sides{grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr) 26px;gap:2px}
+ .shift-sheet .move-dates{gap:4px}
+}
+/* One inline search surface. Keep the current title and address visible. */
+#eventEditorForm .picker-methods{display:flex;gap:6px;margin:7px 0 0}
+#eventEditorForm .picker-methods button,#placePicker [data-place-review] button{min-height:41px;border-radius:24px;padding:6px 10px;font:inherit;font-size:.83rem;font-weight:750;cursor:pointer;line-height:1.35;border:1px solid #a2bdc7;background:#fffef9;color:#365568}
+#eventEditorForm .picker-methods [data-open-picker]{background:#d0e8ef;flex:1}
+#eventEditorForm .picker-methods [aria-expanded=true]{background:#395d70;color:white}
+#eventEditorForm #evPlaceAc{position:static;max-height:min(34vh,270px);box-shadow:none;border:1.5px solid #b2c3c7;margin-top:8px}
+#evPlaceAc .no-match{display:grid;gap:7px}
+#eventEditorForm #placePicker{margin-top:8px;padding:8px 10px}
+#placePicker[hidden],#placePicker [hidden]{display:none!important}
+#placePicker [data-place-caption]{font:600 .87rem/1.5 system-ui,sans-serif;color:#3f464a}
+#placePicker [data-close-picker]{font-size:.79rem;padding:5px 10px;min-height:36px}
+#placePicker .picker-head{margin-bottom:5px}
+#placePicker [data-google-list]{font-size:.84rem;padding:0 0 4px;color:#4f4135}
+#placePicker [data-google-pick]{padding:10px 5px;line-height:1.5}
+#placePicker [data-place-review]{padding:9px 10px;background:#f2f6ec;border-radius:12px;line-height:1.5;overflow-wrap:anywhere}
+#placePicker [data-place-review] strong{display:block;color:#2c462f;font-size:.98rem}
+#placePicker [data-place-review] span{font-size:.85rem;color:#4c443c;font-weight:560}
+#placePicker [data-place-review]>div{display:flex;gap:8px;margin-top:9px}
+#placePicker [data-place-review] button[data-place-confirm]{flex:1;background:#486246;border-color:#486246;color:white}
+.move-caret{display:inline-block;width:6px;height:6px;border-bottom:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);margin-inline-start:2px}
+#dayMoveForm:not(:has(.rotation-path)) :is(.move-labels,.move-sides){grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+@media(min-width:386px) and (max-width:450px){
+ #calendarPanelBox .day-summary-strip{row-gap:2px;grid-template-columns:auto 1fr auto auto}
+ #calendarPanelBox .day-summary-strip .ds-title{grid-column:1/-1;grid-row:2;font-size:.86rem;text-align:left;line-height:1.45;padding:0 5px 1px;font-weight:720}
+}
+.shift-sheet .move-dates{grid-template-columns:repeat(auto-fill,minmax(4.7rem,1fr))}
+.shift-sheet .move-dates button small{font-size:.715rem;letter-spacing:0}
+@media(max-width:360px){.shift-sheet .move-dates{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 </style>
 </head>
@@ -5250,8 +5513,142 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     };
 
     // ===== 地點搜尋：Google（選填金鑰）與地圖連結 =====
+function mapsResults(places){
+  if(!Array.isArray(places))return [];
+  return places.flatMap(p=>{
+    const name=String(p?.displayName?.text||"").trim(),detail=String(p?.formattedAddress||"").trim();
+    const lat=p?.location?.latitude,lng=p?.location?.longitude;
+    if(!name||!detail||!Number.isFinite(lat)||!Number.isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180)return [];
+    const credit=Array.isArray(p.attributions)?p.attributions.map(a=>a.provider).filter(x=>typeof x==="string").join(" · "):"";
+    return [{name,detail,lat,lng,credit,source:"Google",id:p.id}];
+  }).slice(0,6);
+}
+async function lookupGooglePlace(query,signal){
+  const key=localStorage.getItem("gmap_key");
+  const headers={"Content-Type":"application/json"};
+  let url,body;
+  if(key){
+    url="https://places.googleapis.com/v1/places:searchText";
+    headers["X-Goog-Api-Key"]=key;
+    headers["X-Goog-FieldMask"]="places.id,places.displayName,places.formattedAddress,places.location,places.attributions";
+    body={textQuery:query,languageCode:"zh-TW",pageSize:6};
+  }else{
+    const account=sharedAccount();
+    if(location.origin!==routeServer.origin)throw Error("本機預覽無法使用共享的 Google Places。請按「一般搜尋」，或到原網站的共享旅程查詢。");
+    if(!account)throw Error("請開啟已核准的共享旅程，或在旅程設定啟用 Google Places。也可以使用一般搜尋。");
+    checkShared(account);
+    url=routeServer.project+"/functions/v1/travel-places";
+    headers.apikey=routeServer.key;
+    body={room:account.room,token:account.token,query};
+  }
+  let res;
+  try{
+    res=await fetch(url,{method:"POST",headers,body:JSON.stringify(body),redirect:"error",cache:"no-store",signal});
+  }catch(err){
+    if(signal.aborted)throw err;
+    throw Error("無法連上 Google 地點服務，請確認網路與搜尋設定。");
+  }
+  const data=await res.json().catch(()=>null);
+  if(!res.ok||!data||data.error){
+    if(!key&&typeof data?.error==="string")throw Error(data.error.slice(0,110));
+    if(res.status===404)throw Error("網站尚未安裝 Google 地點查詢服務。");
+    if(res.status===429)throw Error("已達 Google 查詢額度，請稍後再試。");
+    throw Error("Google 地點服務未回應，請確認 Places API（新版）授權。");
+  }
+  return mapsResults(data.places);
+}
+// Keep the candidate separate from the draft. A change to the query, address,
+// active trip or editor invalidates both the request and its confirmation.
+function setupMapPicker(form,stop,apply){
+  const root=form.querySelector("#placePicker"),title=form.elements.title,addr=form.elements.placeName;
+  const one=s=>root.querySelector(s),list=one("[data-google-list]"),review=one("[data-place-review]");
+  const origin=TRIP_DATA,opener=form.querySelector("[data-open-picker]");
+  let pending=null,choice=null;
+  function clear(){
+    pending?.abort();pending=null;choice=null;
+    root.hidden=true;list.replaceChildren();review.replaceChildren();
+    list.hidden=false;review.hidden=true;
+    opener.setAttribute("aria-expanded","false");
+  }
+  function fit(){
+    const box=form.closest(".modal-box");if(!box)return;
+    const b=box.getBoundingClientRect(),top=title.getBoundingClientRect().top;
+    const bottom=root.getBoundingClientRect().bottom;
+    if(top<b.top+15||bottom>b.bottom-10)box.scrollTop+=top-b.top-24;
+  }
+  function begin(){
+    clear();stop();
+    const ctrl=pending=new AbortController();
+    const before=title.value,street=addr.value;
+    root.hidden=false;opener.setAttribute("aria-expanded","true");
+    return {ctrl,alive:()=>root.isConnected&&root.closest(".modal-backdrop.open")&&
+      !root.hidden&&origin===TRIP_DATA&&before===title.value&&street===addr.value&&pending===ctrl};
+  }
+  function results(items,alive){
+    const google=items.some(p=>p.source==="Google");
+    one("[data-place-caption]").textContent=google?"Google Maps":"核對地點";
+    list.innerHTML=`<small>選擇地點，再確認地址</small>${items.map((p,i)=>`<button type="button" data-google-pick="${i}">
+       <strong>${escAttr(p.name)}</strong><span>${escAttr(p.detail)}</span>
+       ${p.credit?`<small>${escAttr(p.credit)}</small>`:""}</button>`).join("")}`;
+    list.scrollTop=0;
+    for(const btn of list.querySelectorAll("[data-google-pick]"))btn.onclick=()=>{
+      if(!alive())return clear();
+      const item=items[+btn.dataset.googlePick];
+      choice=item;
+      list.hidden=true;review.hidden=false;
+      review.innerHTML=`<strong>${escAttr(item.name)}</strong>
+        <span>${escAttr(item.detail||"僅查到座標，請再補上地址")}</span>
+        ${item.credit?`<small>${escAttr(item.credit)}</small>`:""}
+        ${item.nearby?'<small>這是附近的地址，請核對門牌。</small>':item.detail&&!streetDetail(item.detail,item.name)?'<small>查無完整門牌，帶入後請補上地址。</small>':""}
+        <div><button type="button" data-place-again>重選</button>
+        <button type="button" data-place-confirm>確認帶入</button></div>`;
+      one("[data-place-again]").onclick=()=>{
+        choice=null;list.hidden=false;review.hidden=true;review.replaceChildren();btn.focus({preventScroll:true});fit();
+      };
+      one("[data-place-confirm]").onclick=()=>{
+        if(!alive()||choice!==item){clear();showToast("資料已變更，請重新選擇地點");return}
+        clear();stop();apply(item);
+        const box=form.closest(".modal-box");
+        if(box&&addr.getBoundingClientRect().bottom>box.getBoundingClientRect().bottom-10)
+           box.scrollTop+=title.getBoundingClientRect().top-box.getBoundingClientRect().top-24;
+      };
+      fit();
+    };
+    fit();
+  }
+  async function search(){
+    const q=title.value.trim();
+    if(!q||q.length>180||/^https?:/i.test(q)){
+      showToast("請先輸入地點名稱，可加上城市或車站");title.focus();return;
+    }
+    const {ctrl,alive}=begin();
+    one("[data-place-caption]").textContent="Google Maps";
+    list.textContent="正在查詢地點…";fit();
+    const timer=setTimeout(()=>ctrl.abort(),16500);
+    try{
+      const hits=await lookupGooglePlace(q,ctrl.signal);
+      if(!alive())return;
+      if(!hits.length){list.textContent="找不到這個地點，請在上方補上城市或分店名稱再試。";return}
+      results(hits,alive);
+    }catch(err){
+      if(alive()){list.textContent=ctrl.signal.aborted?"搜尋逾時，請再試一次。":err.message;fit()}
+    }finally{clearTimeout(timer)}
+  }
+  one("[data-close-picker]").onclick=clear;
+  opener.onclick=search;
+  for(const el of [title,addr])el.addEventListener("input",clear);
+  form.addEventListener("keydown",e=>{if(e.key==="Escape"&&!root.hidden){e.stopPropagation();e.preventDefault();clear()}});
+  form.addEventListener("submit",e=>{
+    if(!choice)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    showToast("請先確認地點，或按收起保留原資料");fit();
+  },true);
+  root._cancel=clear;
+  return {search,clear,show:items=>{const {alive}=begin();results(items,alive)}};
+}
+
     const baseSearchPlace = searchPlace;
-    searchPlace = async function (query, signal, explicit, hint) {
+    searchPlace = async function (query, signal, explicit, hint, generalOnly=false) {
       const q = String(query || "").trim();
       const at = q.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/) || q.match(/[@=](-?\d+\.\d+),(-?\d+\.\d+)/) || q.match(/^(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)$/);
       if (at) {
@@ -5263,7 +5660,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       const local=rankPlaceResults(q,placeShelf(),hint);
       if(!explicit&&local.some(p=>p.exact&&(streetDetail(p.detail,p.name)||p.source==="機場")))return local;
 
-      if (key && q.length > 1 && explicit && !/^https?:/i.test(q)) {
+      if (!generalOnly && key && q.length > 1 && explicit && !/^https?:/i.test(q)) {
         try {
           const res = await fetch("https://places.googleapis.com/v1/places:searchText", { method: "POST", signal, headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.displayName,places.formattedAddress,places.location" }, body: JSON.stringify({ textQuery: `${q} ${hint || ""}`.trim(), languageCode: "zh-TW", pageSize: 8 }) });
           const list = ((await res.json()).places || []).map(p => ({ name: p.displayName.text, detail: p.formattedAddress, lat: p.location.latitude, lng: p.location.longitude, source: "Google" }));
@@ -5330,7 +5727,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       let book = document.getElementById("printBook");
       if (!book) { book = document.createElement("div"); book.id = "printBook"; document.body.appendChild(book); }
       book.innerHTML = `<section class="cover"><h1>${x(m.title)}</h1><p>${x(m.country)}・${x(m.location)}</p><p>${x(m.startDate)} － ${x(m.endDate)}</p><p>${x((m.travelers || []).join("、"))}</p></section>
-        <section><h2>目次</h2>${t.days.map(d => `<p>${x(d.dayLabel)}　${x(d.mapTitle)}</p>`).join("")}</section>
+        <section><h2>目次</h2>${t.days.map(d => `<p>${x(d.dayLabel)}　${x(dayOutline(d,t.events.filter(e=>e.date===d.date)))}</p>`).join("")}</section>
         ${table("航班", (t.flights || []).map(f => [`${f.date} ${f.airline} ${f.flightNo}`, `${f.depCode} ${f.depTime} → ${f.arrCode} ${f.arrTime}`, `訂位 ${f.bookingRef || "-"}　座位 ${f.seat || "-"}`]))}
         ${days}
         ${table("攜帶物品", (t.checklist || []).map(c => ["□", c.group, c.text]))}
@@ -5428,11 +5825,11 @@ https://github.com/nodeca/pako/blob/main/LICENSE
       stampCards();
     });
 
-    document.addEventListener("change", e => {
-      if (!e.target.classList.contains("sb-day")) return;
-      const date = e.target.value;
-      document.querySelector(`.day-node-item[data-pick-date="${date}"], .day-node-item[data-pick-day="${date}"]`)?.click();
-    });
+
+
+
+
+
 
 
 
@@ -9162,12 +9559,14 @@ ${events.length&&!all&&!segment ? `<div class="map-schedule">
     }
 
     function openModal(html) {
+      document.querySelector("#placePicker")?._cancel?.();
       document.querySelectorAll("#modalBody .scan-tools").forEach(t=>t._cancel?.());
       document.getElementById("modalBody").innerHTML = html;
       document.getElementById("modalBackdrop").classList.add("open");
     }
 
     function closeModal() {
+      document.querySelector("#placePicker")?._cancel?.();
       document.querySelectorAll("#modalBody .scan-tools").forEach(t=>t._cancel?.());
       dropPendingTrip();
       document.getElementById("modalBackdrop").classList.remove("open");
@@ -9447,6 +9846,7 @@ ${events.length&&!all&&!segment ? `<div class="map-schedule">
 
       nav.querySelectorAll("[data-bnav-tab]").forEach(btn => {
         btn.onclick = () => {
+          if(btn.dataset.bnavTab==="itinerary")return backToTripDay();
           appState.activeTab = btn.dataset.bnavTab;
           renderAll();
         };
@@ -9866,10 +10266,10 @@ ${events.length&&!all&&!segment ? `<div class="map-schedule">
               <label>旅程標題 *</label>
               <input type="text" name="title" class="input-box" value="${escAttr(meta.title)}" required />
             </div>
-            <details class="gkey"><summary>Google Places API 金鑰（選填）</summary><div class="form-group">
+            <details class="gkey"><summary>Google Places 瀏覽器專用金鑰（選填）</summary><div class="form-group">
               
-              <input id="gmapKey" class="input-box" autocomplete="off" placeholder="填入後，行程地點改用 Google 搜尋" value="${escAttr(localStorage.getItem("gmap_key"))}">
-              <div class="form-sub-hint">只存在這支手機，所有旅程共用</div>
+              <input id="gmapKey" class="input-box" autocomplete="off" placeholder="用於編輯頁的 Google 地點搜尋" value="${escAttr(localStorage.getItem("gmap_key"))}">
+              <div class="form-sub-hint">只保存在本機。請限制網站及 Places API（新版）權限。切勿在此填入伺服器密鑰。</div>
             </div></details>
             <div class="form-group">
               <label>目的地國家（輸入關鍵字自動帶入幣別）</label>
@@ -10463,7 +10863,7 @@ function winterSummary() {
       phase[period].push(escAttr(name)+(note?`<small>${note}</small>`:""));
     }
     const group=filters.indexOf(d.region);
-    return `<button class="snow-day region-${group}" type="button" data-pick-day="${escAttr(d.date)}" data-region="${escAttr(d.region||"")}" aria-label="${shortDate(d.date)} ${escAttr(d.mapTitle)}">
+    return `<button class="snow-day region-${group}" type="button" data-pick-day="${escAttr(d.date)}" data-region="${escAttr(d.region||"")}" aria-label="${shortDate(d.date)} ${escAttr(dayOutline(d,events))}">
       <span class="snow-date"><span>DAY ${String(i+1).padStart(2,"0")}</span><strong>${shortDate(d.date)}</strong><span>${d.weekday}</span></span>
       <b class="snow-area">${escAttr(d.region||"行程")}</b>
       ${phase.map((p,n)=>`<span class="snow-part ${p.length?"":"snow-empty"}"><i>${["上午","下午","晚上"][n]}</i><span>${p.join("、") || "—"}</span></span>`).join("")}
@@ -10559,7 +10959,7 @@ function winterHotels() {
         rows.push(`<div class="info-line ${values.length>1?'twins':''} ${style}">${markup}</div>`);
       };
       const together=(...parts)=>parts.filter(Boolean).join(" · ");
-      if(cancelled&&cat!=="stay")pair("訂位","已取消","","","important");
+
       if(f){
         const check=checkInForFlight(f);
         const shown=(date,time)=>time?(date&&date!==ev.date?shortDate(date)+" ":"")+time:"待補";
@@ -10611,7 +11011,7 @@ function winterHotels() {
       pair("待辦",x.task,"憑證",x.docs);
       pair("退稅",x.tax);
       if(!daily){
-        if(!cancelled)pair("預約",together(cat!=="stay"&&x.reserve==="已預約"&&x.reserve,cat==="food"&&x.guests&&x.guests+" 人"),"預約代號",x.bookNo);
+        pair("人數",cat==="food"&&x.guests&&x.guests+" 人","預約代號",x.bookNo);
         if(cat==="meet")pair("聯絡人",x.contactName,"電話",x.contact);
         else if(cat==="food")pair("訂位姓名",x.bookInfo,"聯絡",x.contact);
         else pair(cat==="activity"?"報到":"訂位資料",x.bookInfo,"聯絡",x.contact);
@@ -10623,6 +11023,9 @@ function winterHotels() {
 
     function essentialInfo(ev){
       const {rows}=essentials(ev);
+      if(!ev.flightId&&ev.category!=="stay"&&rows.length){
+        return `<dl class="essentials compact-facts">${rows.join("")}</dl>`;
+      }
       return rows.length?`<dl class="essentials">${rows.join("")}</dl>`:"";
     }
     function secondaryInfo(ev){
@@ -10754,7 +11157,7 @@ function paintDayMonths(strip){
         const dep=new Date(Date.parse(f.date+"T"+f.depTime+":00Z")-(Number(f.checkinLead)||60)*60000);
         if(Number.isFinite(dep.getTime()))add(dep.toISOString().slice(0,16),f.flightNo+" · 報到提醒（出發地時間）","flight-"+f.id,f.date);
       }
-      if(countOnly)return rows.length+outsideDays(TRIP_DATA).length;
+      if(countOnly)return rows.length+reviewRows().length+outsideDays(TRIP_DATA).length;
       return `<section class="snow-report reminder-panel"><div class="snow-heading"><h2>行程提醒</h2><button type="button" data-cal-mode="flights">航班報到</button></div>
         ${rows.sort((a,b)=>a.date.localeCompare(b.date)).map(r=>`<div class="reminder-row"><button type="button" data-pick-day="${escAttr(r.day)}"><time>${escAttr(shortDate(r.date.slice(0,10))+" "+r.date.slice(11))}</time><span>${escAttr(r.label)}</span> <b>›</b></button>${r.deadline?safeWebLink(gcalDay(r.label,r.date.slice(0,10)),"行事曆"):""}</div>`).join("")||(outsideDays(TRIP_DATA).length?"<p>沒有其他提醒。</p>":"<p>目前沒有待確認的項目。</p>")}</section>`;
     }
@@ -10804,6 +11207,693 @@ document.addEventListener("click",event=>{
 });
 
 
+// Wait before taking a drag. Short taps and ordinary swipes stay native.
+function attachDayHold(strip){
+  if(!strip||TRIP_DATA.days.length<2)return;
+  const cells=[...strip.querySelectorAll(".day-node-item")];
+  const panel=document.createElement("div");
+  panel.className="day-hold";panel.hidden=true;
+  panel.innerHTML='<span role="status"></span><button type="button" data-hold-calendar>選日期</button><button type="button" data-hold-stop>取消</button>';
+  strip.after(panel);
+  const text=panel.querySelector("span");
+  const trip=TRIP_DATA;
+  let held=null,over=null,press=null,timer=0,edge=0,velocity=0,ignore=0;
+  function release(){
+    clearTimeout(timer);clearInterval(edge);edge=0;velocity=0;
+    if(typeof press?.id==="number"&&press.cell.hasPointerCapture?.(press.id))press.cell.releasePointerCapture(press.id);
+    press=null;
+  }
+  function reset(){
+    release();
+    held?.classList.remove("hold-source");
+    over?.classList.remove("hold-over");
+    held=over=null;panel.hidden=true;
+    strip.classList.remove("choosing-day");
+    document.removeEventListener("keydown",escape);
+    document.removeEventListener("pointerdown",outside,true);
+    window.removeEventListener("blur",reset);
+  }
+  function escape(e){if(e.key==="Escape")reset()}
+  function outside(e){if(!strip.contains(e.target)&&!panel.contains(e.target))reset()}
+  function feedback(target){
+    over?.classList.remove("hold-over");
+    over=target===held?null:target;
+    over?.classList.add("hold-over");
+    text.textContent=shortDate(held.dataset.pickDay)+(over?" → "+shortDate(over.dataset.pickDay)+"　放開預覽":"　拖曳或點選另一天");
+  }
+  function activate(cell){
+    if(!cell.isConnected||trip!==TRIP_DATA||document.querySelector(".modal-backdrop.open"))return reset();
+    held=cell;cell.classList.add("hold-source");
+    strip.classList.add("choosing-day");panel.hidden=false;
+    feedback(null);
+    document.addEventListener("keydown",escape);
+    document.addEventListener("pointerdown",outside,true);
+    window.addEventListener("blur",reset);
+  }
+  function choose(target){
+    const from=held?.dataset.pickDay;
+    reset();
+    if(from&&strip.isConnected&&trip===TRIP_DATA)openDayMove(from,target?.dataset.pickDay);
+  }
+  panel.querySelector("[data-hold-calendar]").onclick=()=>choose(null);
+  panel.querySelector("[data-hold-stop]").onclick=reset;
+  function down(cell,id,x,y){
+    if(held||press||!cell)return;
+    press={cell,id,x,y,offset:strip.scrollLeft};
+    timer=setTimeout(()=>{
+      if(!press||Math.abs(strip.scrollLeft-press.offset)>5)return release();
+      activate(cell);
+      if(held&&typeof id==="number"&&cell.setPointerCapture){
+        try{cell.setPointerCapture(id)}catch{}
+      }
+    },440);
+  }
+  function locate(x,y){
+    const r=strip.getBoundingClientRect();
+    const inside=y>=r.top-15&&y<=r.bottom+16&&x>=r.left-10&&x<=r.right+10;
+    if(!inside)return null;
+    return cells.find(c=>{const b=c.getBoundingClientRect();return x>=b.left&&x<b.right})||null;
+  }
+  function drag(id,x,y,e){
+    if(!press||press.id!==id)return;
+    if(!held){
+      if(Math.hypot(press.x-x,press.y-y)>9)release();
+      return;
+    }
+    if(e.cancelable)e.preventDefault();
+    const r=strip.getBoundingClientRect();
+    feedback(locate(x,y));
+    velocity=y<r.top-12||y>r.bottom+12?0:x<r.left+25?-7:x>r.right-25?7:0;
+    press.px=x;press.py=y;
+    if(!velocity){clearInterval(edge);edge=0}
+    else if(!edge)edge=setInterval(()=>{
+      if(!strip.isConnected||!held||!press)return reset();
+      strip.scrollLeft+=velocity;
+      feedback(locate(press.px,press.py));
+    },28);
+  }
+  function up(id,x,y,e){
+    if(press?.id!==id)return;
+    if(!held)return release();
+    if(e.cancelable)e.preventDefault();
+    const dest=locate(x,y);
+    ignore=performance.now()+320;
+    release();
+    if(dest&&dest!==held)choose(dest);
+    else if(!dest&&strip.clientWidth)reset();
+    else feedback(null);
+  }
+  const cellFor=e=>e.target.closest(".day-node-item");
+  strip.addEventListener("contextmenu",e=>{if(cellFor(e))e.preventDefault()});
+  strip.addEventListener("dragstart",e=>e.preventDefault());
+  strip.addEventListener("pointerdown",e=>{
+    if(e.button!==0||e.pointerType==="touch"&&"ontouchstart" in window)return;
+    down(cellFor(e),e.pointerId,e.clientX,e.clientY);
+  });
+  strip.addEventListener("pointermove",e=>drag(e.pointerId,e.clientX,e.clientY,e));
+  strip.addEventListener("pointerup",e=>up(e.pointerId,e.clientX,e.clientY,e));
+  strip.addEventListener("pointerleave",()=>{if(!held&&typeof press?.id==="number")release()});
+  strip.addEventListener("pointercancel",e=>{if(press?.id===e.pointerId)reset()});
+  strip.addEventListener("touchstart",e=>{
+    if(e.touches.length!==1)return reset();
+    const t=e.touches[0];down(cellFor(e),"touch",t.clientX,t.clientY);
+  },{passive:true});
+  strip.addEventListener("touchmove",e=>{
+    const t=e.touches[0];if(t)drag("touch",t.clientX,t.clientY,e);
+  },{passive:false});
+  strip.addEventListener("touchend",e=>{
+    const t=e.changedTouches[0];if(t)up("touch",t.clientX,t.clientY,e);
+  },{passive:false});
+  strip.addEventListener("touchcancel",reset);
+  strip.addEventListener("keydown",e=>{
+    if(!held&&cellFor(e)&&e.shiftKey&&e.key==="Enter"){
+      e.preventDefault();activate(cellFor(e));
+    }
+  });
+  strip.addEventListener("click",e=>{
+    const cell=cellFor(e);
+    if(!cell)return;
+    if(!held&&performance.now()>=ignore)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(held&&cell!==held)choose(cell);
+  },true);
+  for(const cell of cells)cell.title=shortDate(cell.dataset.pickDay)+" · 長按移動整天行程";
+}
+
+// A parked item keeps its original start, transfer references and attachments.
+function parkCardPlan(from,ids){
+  const pinned=datePins(),rows=getDayEventsSorted(from).filter(e=>ids.has(e.id)&&!pinned(e));
+  const changes=new Map(rows.map(e=>[e,""])),checks=moveChecks(changes);
+  const warnings=[];
+  for(const [item,flags] of checks){
+    const issues=Object.keys(flags).map(k=>k==="booking"?"原預約仍有效，請向店家確認":reviewLabels[k]);
+    if(issues.length)warnings.push("「"+item.title+"」"+issues.join("、"));
+  }
+  return {count:rows.length,changes,checks,fixed:[],warnings,
+    signature:slim([rows,warnings,TRIP_DATA.standbyEvents.map(e=>e.id)])};
+}
+function parkCards(plan){
+  const pocket=TRIP_DATA.standbyEvents;
+  const original=new Set([...plan.changes.keys()].map(e=>e.date));
+  for(const day of TRIP_DATA.days)if(original.has(day.date))day.outlineFromCards=true;
+  const used=new Set(pocket.map(e=>e.id));
+  const changed=new Map();
+  for(const [item] of plan.changes){
+    let id=item.id;
+    while(used.has(id))id="sb-"+Date.now()+"-"+Math.random().toString(36).slice(2,9);
+    used.add(id);if(id!==item.id)changed.set(item.id,id);
+    const stored={...item,id,parkedFrom:item.date,done:false};
+    delete stored.completion;
+    const pending=plan.checks.get(item);
+    if(pending&&Object.keys(pending).length)stored.moveReview=pending;
+    else delete stored.moveReview;
+    pocket.push(stored);
+  }
+  TRIP_DATA.events=TRIP_DATA.events.filter(e=>!plan.changes.has(e));
+  for(const item of [...TRIP_DATA.events,...pocket.slice(-plan.count)]){
+    for(const leg of item.transferSheets||[])if(changed.has(leg.toId))leg.toId=changed.get(leg.toId);
+  }
+}
+function restoreParked(sb,target){
+  const trip=TRIP_DATA;
+  if(!trip.days.some(day=>day.date===target)||!trip.standbyEvents.includes(sb))return;
+  const before=cloneDeep(MULTI_STORE);
+  const changed=new Map([[sb,target]]);
+  const flags=moveChecks(changed).get(sb);
+  const event={...sb,date:target};
+  delete event.parkedFrom;
+  if(flags&&Object.keys(flags).length)event.moveReview=flags;
+  else delete event.moveReview;
+  if(trip.events.some(e=>e.id===event.id))event.id="ev-"+Date.now()+"-"+Math.random().toString(36).slice(2,9);
+  trip.days.find(d=>d.date===target).outlineFromCards=true;
+  trip.events.push(event);
+  trip.standbyEvents.splice(trip.standbyEvents.indexOf(sb),1);
+  if(!safeStoreChanges(before))return;
+  displayMoveDay(target);
+  afterDayMove({changes:new Map([[event,target]])},"已排入 "+shortDate(target)+(event.start?" "+event.start:""));
+}
+
+function openCardMove(date,first){
+  const trip=TRIP_DATA,days=trip.days,day=days.find(d=>d.date===date);
+  if(!day)return;
+  const ids=new Set(first?[first]:[]);
+  function choose(){
+    const cards=getDayEventsSorted(date),pinned=datePins();
+    const available=cards.filter(e=>!pinned(e)),locked=cards.filter(pinned);
+    for(const id of [...ids])if(!available.some(e=>e.id===id))ids.delete(id);
+    const origin=slim(cards);
+    const form=movePanel("多選行程",`
+      <div class="batch-tools"><strong>${moveDayLabel(day)} · <span data-how-many></span></strong>
+      ${available.length?'<button type="button" data-check-all>全選</button>':""}</div>
+      <div class="batch-list">${available.map(e=>`<label><input type="checkbox" data-card-choice value="${escAttr(e.id)}" ${ids.has(e.id)?"checked":""}>
+        <time>${escAttr(e.start&&!e.unknownTime&&!e.timeUnscheduled?e.start:"未定")}</time>
+        <span>${escAttr(e.title)}${bookingChip(e)}</span></label>`).join("")||'<p>這一天沒有可移動的小卡。</p>'}</div>
+      ${moveNotice({fixed:locked.map(item=>({item,reason:pinned(item)})),warnings:[]})}
+      <p class="move-hint">保留原時段。移到備用後可再排回。</p>`,
+      '<button type="button" class="btn" data-park>移到備用</button>'+
+      (days.length>1?'<button type="button" class="btn btn-green" data-pick-batch-day>移到別天</button>':moveDismiss),"cardMoveForm");
+    const boxes=[...form.querySelectorAll("[data-card-choice]")],all=form.querySelector("[data-check-all]");
+    function update(){
+      form.querySelector("[data-how-many]").textContent="已選 "+ids.size+" 項";
+      if(all)all.textContent=ids.size===available.length?"取消全選":"全選";
+      for(const btn of form.querySelectorAll("[data-park],[data-pick-batch-day]"))btn.disabled=!ids.size;
+    }
+    for(const box of boxes)box.onchange=()=>{box.checked?ids.add(box.value):ids.delete(box.value);update()};
+    if(all)all.onclick=()=>{
+      const select=ids.size!==available.length;
+      ids.clear();
+      for(const box of boxes){box.checked=select;if(select)ids.add(box.value)}
+      update();
+    };
+    function next(step){
+      if(!ids.size||!moveStillOpen(form,trip,days))return;
+      if(slim(getDayEventsSorted(date))!==origin){choose();showToast("行程已變動，請再次選取");return}
+      step();
+    }
+    form.querySelector("[data-park]").onclick=()=>next(()=>review(null));
+    form.querySelector("[data-pick-batch-day]")?.addEventListener("click",()=>next(destination));
+    update();
+  }
+  function destination(){
+    const form=movePanel("移到哪一天？",`
+      <div class="move-from"><b>${moveDayLabel(day)} · 已選 ${ids.size} 項</b>
+      <span>${escAttr(getDayEventsSorted(date).filter(e=>ids.has(e.id)).map(e=>e.title).join("、"))}</span></div>
+      ${moveDateGrid([date],date)}<p class="move-hint">那天原有的行程會保留。</p>`,moveBack+moveDismiss,"cardMoveForm");
+    form.querySelector("[data-previous]").onclick=choose;
+    for(const btn of form.querySelectorAll("[data-move-date]:enabled"))btn.onclick=()=>{
+      if(moveStillOpen(form,trip,days))review(btn.dataset.moveDate);
+    };
+  }
+  function review(target){
+    const calculate=()=>target?dayMovePlan(date,target,false,[],ids):parkCardPlan(date,ids);
+    const plan=calculate();
+    if(!plan||plan.count!==ids.size){choose();showToast("行程已變動，請再次選取");return}
+    const where=target?moveDayLabel(plan.b.day):"備用口袋";
+    const text=target?"保留時段，當天原有的行程不會移動。":"移出單日行程，保留原時間、備註與憑證。這個動作不會取消預約。";
+    const form=movePanel(target?"確認移到別天":"移到備用口袋？",`
+      <div class="batch-review"><strong>${moveDayLabel(day)}　→　${where}</strong>
+      <ul>${[...plan.changes.keys()].map(e=>moveCardLine(e)).join("")}</ul></div>
+      <p class="move-hint">${text}</p>${moveNotice({...plan,fixed:[]})}`,
+      moveBack+`<button type="submit" class="btn btn-green">確認移動 · ${plan.count} 項</button>`,"cardMoveForm");
+    form.querySelector("[data-previous]").onclick=target?destination:choose;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(!moveStillOpen(form,trip,days))return;
+      const next=calculate();
+      if(!next||!next.count||next.signature!==plan.signature){choose();showToast("行程已變動，請再次選取");return}
+      const before=cloneDeep(MULTI_STORE);
+      if(target)applyDayMove(next);
+      else parkCards(next);
+      if(!safeStoreChanges(before))return;
+      if(target){
+        displayMoveDay(target);afterDayMove(next,"已移動 "+next.count+" 項到 "+shortDate(target));
+      }else{
+        displayMoveDay(date,"standby");
+        showToast("已移到備用 · "+next.count+" 項"+(next.warnings.length?"，請查看提醒":""));
+      }
+    };
+  }
+  choose();
+}
+
+function bookingState(ev){
+  const x=ev.flightId?TRIP_DATA.flights.find(f=>f.id===ev.flightId)||{}:detailsFor(ev);
+  const value=String(x.reserve||x.booking||ev.reserve||"").trim();
+  if(x.cancelled||ev.cancelled||/取消/.test(value))return "預約取消";
+  if(/無需|不需|免預約/.test(value))return "";
+  if(/未預約|尚未|待預約/.test(value))return "尚未預約";
+  return x.booked||/已預約|預約完成|已訂位|確認預約/.test(value)?"已預約":"";
+}
+function bookingChip(ev){
+  const state=bookingState(ev);
+  if(!state)return "";
+  const tone=state==="已預約"?"booked":state==="預約取消"?"cancelled":"unbooked";
+  return `<span class="booking-chip ${tone}">${state}</span>`;
+}
+function dayOutline(day,events=getDayEventsSorted(day.date)){
+  const label=String(day.mapTitle||"").trim();
+  if(label&&!day.outlineFromCards)return label;
+  const unique=items=>[...new Set(items.map(e=>String(e.title||"").replace(/[｜|].*$/,"").replace(/[・·]\s*(上午|下午|晚上)$/,"").trim()).filter(Boolean))];
+  const core=events.filter(e=>!e.stayGroupId&&!e.flightId&&e.category!=="stay");
+  const visits=core.filter(e=>!["transport","meet"].includes(e.category));
+  const names=unique(visits.length?visits:core.length?core:events);
+  if(!names.length)return day.outlineFromCards?"尚無行程":day.region||"尚無行程";
+  return (names.length>3?[names[0],names[Math.floor(names.length/2)],names.at(-1)]:names).join("・");
+}
+// Store the last verified date, even across multiple moves. Never edit a vendor booking.
+function moveChecks(changes){
+  const checks=new Map();
+  function add(item,type,original=item.date){
+    if(!changes.has(item))return;
+    if(!checks.has(item))checks.set(item,{});
+    const date=item.moveReview?.[type]||original;
+    if(date!==changes.get(item))checks.get(item)[type]=date;
+  }
+  for(const [item] of changes){
+    const x=detailsFor(item),state=bookingState(item);
+    if(state==="已預約"||(!state&&x.bookNo&&!/需預約/.test(x.reserve||"")))add(item,"booking");
+    if(item.passId||x.ticketPhoto||item.category==="transport"&&x.docs)add(item,"pass");
+    if(x.shuttle||x.shuttlePhoto||x.scan||item.transferSheets?.length||item.moveReview?.shuttle)add(item,"shuttle");
+    if(item.category==="transport"||x.service||x.boardStop||x.arrivalStop)add(item,"transit");
+  }
+  for(const origin of TRIP_DATA.events){
+    for(const s of origin.transferSheets||[]){
+      const dest=TRIP_DATA.events.find(t=>t.id===s.toId);
+      if(dest&&!changes.has(origin)&&changes.has(dest))add(dest,"shuttle");
+    }
+  }
+  // A shuttle timetable may be attached to the fixed hotel at either end.
+  const affected=new Set([...changes.keys()].map(e=>e.date));
+  for(const date of affected){
+    const list=getDayEventsSorted(date);
+    for(const [i,item] of list.entries()){
+      if(!changes.has(item))continue;
+      for(const neighbor of [list[i-1],list[i+1]]){
+        if(!neighbor||changes.has(neighbor))continue;
+        const x=detailsFor(neighbor);
+        if(x.shuttle||x.shuttlePhoto||x.scan)add(item,"shuttle");
+      }
+    }
+  }
+  return checks;
+}
+const reviewLabels={booking:"預約日期尚未更改",shuttle:"請核對接駁班次與上下車站",pass:"請核對票券適用日期",transit:"請核對交通班次與轉乘"};
+function activeReviews(item){
+  if(!item.moveReview)return [];
+  const state=bookingState(item);
+  const booked=state==="已預約"||(!state&&item.extra?.bookNo&&!/需預約/.test(item.extra?.reserve||""));
+  return Object.entries(item.moveReview).filter(([type,from])=>Object.hasOwn(reviewLabels,type)&&
+    (item.parkedFrom||from!==item.date)&&(type!=="booking"||booked));
+}
+function reviewText(item,checks){
+  if(item.parkedFrom)return checks.map(([type,from])=>(type==="booking"?"原預約仍需處理":reviewLabels[type])+"（"+shortDate(from)+" → 備用）").join("、");
+  return checks.map(([type,from])=>reviewLabels[type]+"（"+shortDate(from)+" → "+shortDate(item.date)+"）").join("、");
+}
+function reviewNote(item){
+  const checks=activeReviews(item);
+  if(!checks.length)return "";
+  return `<button type="button" class="day-review-note" data-review-open="${escAttr(item.id)}">${checks.some(([k])=>k==="booking")?"預約日期尚未更改":"改期後待核對"} <span>查看提醒 ›</span></button>`;
+}
+function reviewRows(){
+  const visible=new Set(TRIP_DATA.days.map(d=>d.date));
+  return [...TRIP_DATA.events.filter(e=>visible.has(e.date)&&activeReviews(e).length),...(TRIP_DATA.standbyEvents||[]).filter(e=>e.parkedFrom&&activeReviews(e).length)].sort((a,b)=>a.date.localeCompare(b.date));
+}
+function reviewBlock(){
+  const list=reviewRows();
+  if(!list.length)return "";
+  return `<section class="day-reviews"><h3>改期後待核對 · ${list.length}</h3>${list.map(e=>`<article>
+    <button type="button" ${e.parkedFrom?'data-cal-mode="standby"':'data-pick-day="'+escAttr(e.date)+'"'}>${e.parkedFrom?"備用":shortDate(e.date)}　${escAttr(e.title)}</button>
+    <span>${escAttr(reviewText(e,activeReviews(e)))}</span>
+    <button type="button" data-review-open="${escAttr(e.id)}" ${e.parkedFrom?"data-in-pocket":""}>核對</button></article>`).join("")}</section>`;
+}
+function openReview(item){
+  const checks=activeReviews(item);
+  const trip=TRIP_DATA,stamp=slim([item.date,checks]);
+  openModal(`<div class="adjust-form review-modal"><h3>核對改期資料</h3>
+    <div class="adjust-origin">${item.parkedFrom?"備用":shortDate(item.date)}　${escAttr(item.title)}</div>
+    ${checks.map(([type,from])=>`<p>${item.parkedFrom&&type==="booking"?"移到備用不會取消原預約":reviewLabels[type]}<br>${shortDate(from)} → ${item.parkedFrom?"備用":shortDate(item.date)}</p>`).join("")}
+    <small>手帳不會替你更改訂單。請先與業者確認，再清除此筆提醒。</small>
+    <div class="adjust-submit"><button class="btn" data-later>稍後處理</button>
+    <button class="btn btn-green" data-checked>已核對</button></div></div>`);
+  document.querySelector("[data-later]").onclick=closeModal;
+  document.querySelector("[data-checked]").onclick=()=>{
+    if(TRIP_DATA!==trip||!(item.parkedFrom?trip.standbyEvents:trip.events).includes(item)||stamp!==slim([item.date,activeReviews(item)])){
+      closeModal();showToast("資料已更新，請再次核對");return;
+    }
+    const before=cloneDeep(MULTI_STORE);
+    delete item.moveReview;
+    if(!safeStoreChanges(before))return;
+    closeModal();renderAll();showToast("已清除此筆改期提醒");
+  };
+}
+document.addEventListener("click",event=>{
+  const btn=event.target.closest("[data-review-open]");
+  if(!btn)return;
+  const item=(btn.hasAttribute("data-in-pocket")?TRIP_DATA.standbyEvents:TRIP_DATA.events).find(e=>e.id===btn.dataset.reviewOpen);
+  if(item&&activeReviews(item).length)openReview(item);
+});
+function afterDayMove(plan,message){
+  const moved=[...plan.changes.keys()].filter(item=>activeReviews(item).length);
+  const booked=moved.filter(item=>activeReviews(item).some(([k])=>k==="booking"));
+  if(!booked.length){
+    showToast(message+(moved.length?"，請到提醒核對交通與票券":""));return;
+  }
+  openModal(`<div class="adjust-form review-modal"><h3>預約日期尚未更改</h3>
+    <p>${escAttr(message)}。請向店家或平台更改以下預約。</p>
+    <div class="adjust-origin">${booked.map(e=>`<div>${shortDate(e.moveReview.booking)} → ${shortDate(e.date)}　${escAttr(e.title)}</div>`).join("")}</div>
+    <p>${moved.some(e=>activeReviews(e).some(([k])=>k!=="booking"))?"交通、接駁或票券也需要核對。":""}提醒會保留到你核對完成。</p>
+    <div class="adjust-submit"><button class="btn" data-keep-view>查看行程</button><button class="btn btn-green" data-to-review>前往提醒</button></div></div>`);
+  document.querySelector("[data-keep-view]").onclick=closeModal;
+  document.querySelector("[data-to-review]").onclick=()=>{
+    closeModal();appState.calendarMode="alerts";renderAll();
+    document.querySelector(".day-reviews")?.scrollIntoView({block:"center"});
+  };
+}
+
+function backToTripDay(){
+  const days=TRIP_DATA.days,localDate=tripNow().date;
+  const date=days.find(d=>d.date===localDate)?.date||
+    days.find(d=>d.date===appState.selectedDate)?.date||days[0]?.date;
+  timePreview=null;
+  Object.assign(appState,{activeTab:"itinerary",selectedDate:date,calendarMode:"single",mapScope:"day",
+    atlasFocus:"",mapViewMode:"overview",mapZoom:1,mapPreviewSegIdx:0});
+  renderAll();
+  document.getElementById("calendarPanelBox")?.scrollIntoView({block:"start",behavior:"instant"});
+}
+function setupBackToTop(){
+  const node=document.createElement("button");
+  node.id="backToTop";node.type="button";node.hidden=true;
+  node.setAttribute("aria-label","回到頂端");node.title="回到頂端";
+  node.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14M5 14l7-7 7 7m-7-7v14"/></svg>';
+  document.body.append(node);
+  const update=()=>{
+    const el=document.scrollingElement||document.documentElement;
+    node.hidden=el.scrollTop<Math.min(340,Math.max(60,el.scrollHeight-innerHeight-4));
+  };
+  addEventListener("scroll",update,{passive:true});
+  addEventListener("resize",update,{passive:true});
+  node.onclick=()=>{
+    const header=document.getElementById("appHeader");
+    if(header){header.setAttribute("tabindex","-1");header.focus({preventScroll:true})}
+    window.scrollTo({top:0,behavior:window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"instant":"smooth"});
+  };
+  update();
+}
+setupBackToTop();
+
+function compactDuration(ev){
+  const m=Number(ev.durationMin)||0;if(m<=0)return "";
+  const full=formatDurationZh(m);
+  const short=m<60?m+" 分":Math.floor(m/60)+" 小時"+(m%60?" "+m%60+" 分":"");
+  return `<span class="card-stay-time" title="停留 ${escAttr(full)}"><span class="time-prefix">停留 </span>${short}</span>`;
+}
+
+// Fixed cards share one policy for the timeline, the calendar and batch selection.
+function datePins(){
+  const flights=TRIP_DATA.flights||[];
+  const checkins=flights.map(checkInForFlight).filter(Boolean);
+  function pinned(e){
+    if(e.flightId||(e.unknownTime&&!e.timeUnscheduled))return "航班";
+    if(e.stayGroupId||e.category==="stay")return "住宿";
+    if(/報到|check[\s-]?in/i.test(e.title)&&checkins.some(c=>c.date===e.date&&c.time===e.start))return "機場報到";
+    if(e.locked)return "已鎖定";
+    if(e.done||e.completion==="done")return "已完成";
+    return "";
+  }
+  return pinned;
+}
+
+// Derive the preview from the same two sets used at commit. Neither pass edits a card.
+function dayMovePlan(from,to,swap,extra=[],only=null){
+  const days=TRIP_DATA.days,flights=TRIP_DATA.flights||[];
+  const sequence=[from,to,...(swap?extra:[])];
+  if(new Set(sequence).size!==sequence.length)return null;
+  const ordered=sequence.map(date=>days.find(d=>d.date===date));
+  if(ordered.some(d=>!d))return null;
+  const pinned=datePins();
+  function side(day,other,send){
+    const all=getDayEventsSorted(day.date),moving=[],fixed=[];
+    for(const item of all){
+      const reason=pinned(item);
+      if(!send||reason||only&&!only.has(item.id))fixed.push({item,reason});
+      else moving.push(item);
+    }
+    return {day,other,all,moving,fixed};
+  }
+  const sides=ordered.map((d,i)=>side(d,ordered[(i+1)%ordered.length],swap||i===0));
+  const [a,b]=sides,moves=swap?sides:[a];
+  const fixed=moves.flatMap(s=>s.fixed).filter(x=>x.reason),count=moves.reduce((n,s)=>n+s.moving.length,0);
+  const changes=new Map();
+  for(const s of moves)for(const item of s.moving)changes.set(item,s.other.date);
+
+  // Compare intervals after both halves of a swap. Include overnight stops and air travel.
+  const warnings=new Set(),intervals=[];
+  const at=(date,t)=>dayDiff(date,from)*1440+hm(t);
+  for(const item of TRIP_DATA.events){
+    const date=changes.get(item)||item.date;
+    if(changes.has(item)){
+      const timed=item.start&&!item.unknownTime&&!item.timeUnscheduled;
+      const extra=timed?item.extra:{off:item.extra?.off};
+      for(const issue of openingIssues({...item,date,extra}))warnings.add(shortDate(date)+" "+issue);
+    }
+    if(!date||!item.start||item.unknownTime||item.timeUnscheduled)continue;
+    const start=at(date,item.start);
+    let end=start+Math.max(1,Number(item.durationMin)||0);
+    const flight=item.flightId&&flights.find(x=>x.id===item.flightId);
+    if(flight?.arrTime&&item.id.endsWith("-dep")){
+      const arrival=at(flight.arrDate||flight.date,flight.arrTime);
+      end=Math.max(end,arrival<start&&arrival+1440>start?arrival+1440:arrival);
+    }
+    const label=flight?.flightNo?"航班 "+flight.flightNo+"（"+[flight.depTime,flight.arrTime].filter(Boolean).join("–")+"）":item.title;
+    intervals.push({item,date,start,end,label});
+  }
+  for(const x of intervals){
+    if(!changes.has(x.item))continue;
+    for(const y of intervals){
+      if(x.start>=y.end||x.end<=y.start)continue;
+      // Skip collisions internal to an intact day's schedule. An overnight card
+      // may newly overlap another moved group on the following day.
+      if(changes.has(y.item)&&x.item.date>=y.item.date)continue;
+      warnings.add(shortDate(x.date)+" "+x.item.start+"「"+x.item.title+"」與「"+y.label+"」時間重疊");
+    }
+  }
+  const checks=moveChecks(changes);
+  for(const [item,flags] of checks){
+    const titles=Object.keys(flags).map(k=>k==="booking"?"需另行更改預約日期":reviewLabels[k]);
+    if(titles.length)warnings.add(shortDate(changes.get(item))+"「"+item.title+"」"+titles.join("、"));
+  }
+  const signature=slim([swap,ordered,sides.map(s=>s.all),flights,[...warnings],Array.from(changes,([e,d])=>[e.id,d,checks.get(e)])]);
+  return {a,b,only,sides,moves,fixed,changes,count,warnings:[...warnings],checks,signature};
+}
+
+function applyDayMove(plan){
+  const {sides,changes,checks}=plan;
+  const headings=sides.map(s=>({region:s.day.region||"",mapTitle:s.day.mapTitle||"",outlineFromCards:!!s.day.outlineFromCards,mascot:s.day.mascot}));
+  const anchored=s=>s.fixed.some(x=>x.reason!=="住宿");
+  // A mixed day keeps its custom title in storage. Only the displayed outline follows the cards.
+  if(plan.only)for(const side of sides)side.day.outlineFromCards=true;
+  else for(const [i,side] of sides.entries()){
+    const prev=(i+sides.length-1)%sides.length,incoming=sides[prev];
+    if(anchored(side)){
+      if(side.moving.length||incoming.moving.length)side.day.outlineFromCards=true;
+      continue;
+    }
+    if(incoming.moving.length){
+      if(anchored(incoming)){
+        side.day.outlineFromCards=true;
+        side.day.region=headings[prev].region;
+      }else Object.assign(side.day,headings[prev]);
+    }else if(side.moving.length){
+      side.day.outlineFromCards=true;
+      if(!side.fixed.length)side.day.region="";
+    }
+  }
+  for(const [item,date] of changes){
+    item.date=date;
+    const pending=checks.get(item);
+    if(pending&&Object.keys(pending).length)item.moveReview=pending;
+    else delete item.moveReview;
+    if(item.completion==="missed")delete item.completion;
+  }
+}
+
+// The same date chooser works from the summary, the rail and the card list.
+function moveDayLabel(d){
+  return escAttr(shortDate(d.date)+" "+d.weekday);
+}
+function moveDateGrid(excluded,source){
+  const days=TRIP_DATA.days;
+  return '<div class="move-dates">'+days.map((d,i)=>{
+    const sourceDay=d.date===source;
+    const used=excluded.includes(d.date);
+    const outline=dayOutline(d);
+    const label=d.dayLabel+" "+d.date+" "+d.weekday+" "+outline;
+    return `<button type="button" data-move-date="${escAttr(d.date)}" ${used?"disabled":""}
+      aria-label="${escAttr(label)}" title="${escAttr(label)}" class="${sourceDay?"move-source":""}">
+      <b>${shortDate(d.date)}</b><small>${sourceDay?"原日期":used?"已選":escAttr(d.dayLabel+" "+d.weekday)}</small></button>`;
+  }).join("")+'</div>';
+}
+function moveCardLine(item,label=""){
+  const time=item.timeUnscheduled||item.unknownTime||!item.start?"未定":item.start;
+  return `<li><time>${escAttr(time)}</time><span>${escAttr(item.title||"未命名行程")}</span>${label?`<small>${escAttr(label)}</small>`:""}</li>`;
+}
+function moveNotice(plan){
+  const {fixed,warnings}=plan;
+  const reasons=[...new Set(fixed.map(x=>x.reason))].join("、");
+  const stay=fixed.length?`<details class="day-retained"><summary>留在原日 · ${fixed.length} 項<small>${escAttr(reasons)}</small></summary>
+    <ul>${fixed.map(({item,reason})=>moveCardLine(item,shortDate(item.date)+" "+reason)).join("")}</ul></details>`:"";
+  const alert=warnings.length?`<details class="day-warnings" open><summary>移動前請確認 · ${warnings.length} 項</summary>
+    <ul>${warnings.map(w=>`<li>${escAttr(w)}</li>`).join("")}</ul></details>`:"";
+  return alert+stay;
+}
+function movePanel(title,content,actions,id="dayMoveForm"){
+  openModal(`<form class="adjust-form shift-sheet" id="${id}" data-draft="off">
+    <h3>${title}</h3>${content}
+    <div class="adjust-submit">${actions}</div></form>`);
+  const form=document.getElementById(id);
+  const pane=form.closest(".modal-box");
+  if(pane)pane.scrollTop=0;
+  form.onsubmit=e=>e.preventDefault();
+  form.querySelector("[data-dismiss]")?.addEventListener("click",closeModal);
+  return form;
+}
+const moveDismiss='<button type="button" class="btn" data-dismiss>取消</button>';
+const moveBack='<button type="button" class="btn" data-previous>上一步</button>';
+function displayMoveDay(date,mode="single"){
+  timePreview=null;
+  Object.assign(appState,{selectedDate:date,calendarMode:mode,mapScope:"day",mapViewMode:"overview",atlasFocus:"",mapZoom:1,mapPreviewSegIdx:0});
+  closeModal();renderAll();
+  document.getElementById("calendarPanelBox")?.scrollIntoView({block:"start",behavior:"instant"});
+}
+function moveStillOpen(form,trip,days){
+  if(!form.isConnected||!form.closest(".modal-backdrop.open"))return false;
+  if(trip!==TRIP_DATA||days!==trip.days){
+    closeModal();showToast("旅程已更新，請重新選擇。");return false;
+  }
+  return true;
+}
+function openDayMove(currentDate,dropDate){
+  const trip=TRIP_DATA,days=trip.days;
+  const find=date=>days.find(d=>d.date===date);
+  if(!find(currentDate)||days.length<2)return;
+  const chosen=[currentDate];
+  let merge=false;
+  const calculate=()=>dayMovePlan(chosen[0],chosen[1],!merge,chosen.slice(2));
+  function pick(index){
+    const adding=index===chosen.length,src=index===0?chosen[0]:chosen[index-1];
+    const d=find(src),skip=chosen.filter((_,i)=>index!==i);
+    const intro=index===0?"從哪天開始？":index===1?"想移到哪一天？":"接著移到哪一天？";
+    const multi=index>=2&&adding;
+    const pinned=datePins(),available=getDayEventsSorted(src).filter(e=>!pinned(e));
+    const sample=available.map(e=>e.title).join("、")||"沒有可移動的行程";
+    const form=movePanel(intro,`
+      <div class="move-from"><b>${escAttr(d.dayLabel)}　${moveDayLabel(d)}</b><span>${escAttr(sample)}</span></div>
+      ${multi?`<p class="move-hint">選好後，那天的行程會回到 ${shortDate(chosen[0])}。還可以繼續加日期。</p>`:""}
+      ${moveDateGrid(skip,src)}
+      <p class="move-hint">${multi?"已選的日期會留在這次調整中。":"也可以在時間軸長按日期，拖到另一天。"}</p>`,chosen.length>1?moveBack:moveDismiss);
+    form.querySelector("[data-previous]")?.addEventListener("click",preview);
+    for(const btn of form.querySelectorAll("[data-move-date]:enabled"))btn.onclick=()=>{
+      if(!moveStillOpen(form,trip,days))return;
+      const date=btn.dataset.moveDate;
+      if(!find(date)||skip.includes(date))return;
+      chosen[index]=date;
+      if(multi)merge=false;
+      if(index===1&&adding)merge=!getDayEventsSorted(date).some(e=>!pinned(e));
+      preview();
+    };
+  }
+  function preview(){
+    const plan=calculate();
+    if(!plan){showToast("日期已變更，請重新選擇");closeModal();return}
+    const {a,b,count,moves}=plan,rotate=chosen.length>2;
+    const rows=moves.map((s,i)=>{
+      const sample=s.moving.map(e=>e.title).join("、")||"沒有可移動的行程";
+      return `<div class="move-row">
+       <div class="move-sides">
+         <button type="button" data-edit-date="${i}" aria-label="重選${escAttr(s.day.dayLabel)}日期">${moveDayLabel(s.day)} <span aria-hidden="true" class="move-caret"></span></button>
+         <svg width="22" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true"><path d="M3 9h18m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+         <button type="button" data-edit-date="${(i+1)%chosen.length}" aria-label="更改目的日${shortDate(s.other.date)}">${moveDayLabel(s.other)}</button>
+         ${rotate&&i>0?`<button type="button" data-remove-step="${i}" aria-label="移除${shortDate(s.day.date)}">×</button>`:""}
+       </div>
+       <details class="day-transfer"><summary><span>${escAttr(sample)}</span><small>${s.moving.length} 項</small></summary><ul>${s.moving.map(e=>moveCardLine(e)).join("")}</ul></details>
+      </div>`;
+    }).join("");
+    const path=[...chosen,chosen[0]].map(date=>find(date).dayLabel).join(" → ");
+    const intro=rotate?`<div class="rotation-path">${escAttr(path)}</div>`: `<div class="adjust-options" role="group" aria-label="目的日原有的行程">
+      <button type="button" data-move-method="swap" aria-pressed="${!merge}">兩天互換</button>
+      <button type="button" data-move-method="move" aria-pressed="${merge}">只移過去</button></div>`;
+    const original=merge?`<details class="day-existing"><summary>${shortDate(b.day.date)} 原有的 ${b.all.length} 項全部保留</summary><ul>${b.all.map(e=>moveCardLine(e)).join("")}</ul></details>`:"";
+    const addMore=chosen.length<days.length&&!merge?`<button type="button" data-add-day>＋ 再加一天<span>接著移動 ${shortDate(chosen.at(-1))} 的行程</span></button>`:"";
+    const action=rotate?"確認輪調":merge?"確認移動":"確認互換";
+    const form=movePanel(rotate?"多天改期":"整天改期",`${intro}
+      <div class="move-labels"><span>原本的行程</span><span>移到</span></div>${rows}${addMore}${original}
+      <p class="move-hint">${count?"時段不變。點日期重選，點行程看明細。":"這次沒有可移動的行程，請重選日期。"}</p>
+      ${moveNotice(plan)}`,moveDismiss+`<button type="submit" class="btn btn-green" ${!count?"disabled":""}>${action} · ${count} 項</button>`);
+    for(const btn of form.querySelectorAll("[data-edit-date]"))btn.onclick=()=>pick(+btn.dataset.editDate);
+    for(const btn of form.querySelectorAll("[data-move-method]"))btn.onclick=()=>{merge=btn.dataset.moveMethod==="move";preview()};
+    for(const btn of form.querySelectorAll("[data-remove-step]"))btn.onclick=()=>{chosen.splice(+btn.dataset.removeStep,1);preview()};
+    form.querySelector("[data-add-day]")?.addEventListener("click",()=>pick(chosen.length));
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(!count||!moveStillOpen(form,trip,days))return;
+      const fresh=calculate();
+      if(!fresh||fresh.signature!==plan.signature){
+        preview();showToast("行程有變動，請重新確認改期內容");return;
+      }
+      const before=cloneDeep(MULTI_STORE);
+      applyDayMove(fresh);
+      if(!safeStoreChanges(before))return;
+      displayMoveDay(b.day.date);
+      afterDayMove(fresh,rotate?`已輪調 ${chosen.length} 天的行程`:merge?`已移入${b.day.dayLabel}，共 ${count} 項`:`已互換${a.day.dayLabel}和${b.day.dayLabel}的行程`);
+    };
+  }
+  if(find(dropDate)&&dropDate!==currentDate){
+    chosen.push(dropDate);const fixed=datePins();
+    merge=!getDayEventsSorted(dropDate).some(e=>!fixed(e));
+    preview();
+  }else pick(1);
+}
+
     function renderCalendarPanel() {
       const box = document.getElementById("calendarPanelBox");
       if (!box) return;
@@ -10834,7 +11924,7 @@ document.addEventListener("click",event=>{
 
       if (mode === "summary") bodyHtml = winterSummary();
       else if (mode === "lodgings") bodyHtml = winterHotels();
-      else if(mode==="alerts")bodyHtml=retainedItems(TRIP_DATA)+reminderPanel();
+      else if(mode==="alerts")bodyHtml=reviewBlock()+retainedItems(TRIP_DATA)+reminderPanel();
       else if (mode === "single") {
         bodyHtml = `
           <div class="day-summary-strip">
@@ -10842,10 +11932,12 @@ document.addEventListener("click",event=>{
               <span class="ds-nav"><button type="button" class="btn btn-sm" id="prevDayQuickBtn" ${curDayIdx === 0 ? "disabled" : ""}>◀</button>
               <span>${dayObj.dayLabel}</span>
               <button type="button" class="btn btn-sm" id="nextDayQuickBtn" ${curDayIdx >= days.length - 1 ? "disabled" : ""}>▶</button></span>
-              <span class="mini-tag ds-count">${dayEvents.length} 項</span>
+              ${dayEvents.length?'<button type="button" class="multi-card-trigger" data-move-cards aria-label="多選行程小卡">多選</button>':""}
+              ${days.length>1?`<button type="button" class="day-move-trigger" data-move-day>
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M2 6h15l-4-4m5 12H3l4 4"/></svg>整天改期</button>`:""}
               ${activeDayPasses.map(({ pass, status }) => `<span class="mini-tag" style="background:var(--green-soft);">🎟️ ${pass.name}（第 ${status.dayNum}/${status.totalDays} 日）</span>`).join("")}
             </div>
-            <span class="ds-title">${escAttr(dayObj.mapTitle||"")}</span>
+            <span class="ds-title">${escAttr(dayOutline(dayObj,dayEvents))}</span>
           </div>
 
 
@@ -10890,9 +11982,10 @@ document.addEventListener("click",event=>{
                         <button type="button" data-edit-ev="${ev.id}" aria-label="編輯" title="編輯"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></button>
                       </div>
                       ${photoHtml(ev)}
-                      <div class="card-kicker"><div class="ev-cat">${escAttr(cat.label)}</div>${Number(ev.durationMin)>0?`<span class="card-stay-time">停留 ${formatDurationZh(ev.durationMin)}</span>`:""}</div>
+                      <div class="card-kicker"><div class="ev-cat">${escAttr(cat.label)}</div>${bookingChip(ev)}${compactDuration(ev)}</div>
                       <div class="ev-title-text">${escAttr(ev.title)}</div>${cardAddress(ev)}${localTitle(ev)}
                       <div class="ev-sub">${[Number(ev.costLocal)>0?formatMoneyPair(ev.costLocal,ev.costCurrency||"JPY"):"",ev.locked&&!ev.flightId?"已鎖定":""].filter(Boolean).join("　")}</div>
+                      ${reviewNote(ev)}
 
 
                       ${essentialInfo(ev)}
@@ -10966,7 +12059,7 @@ document.addEventListener("click",event=>{
               <div class="standby-pills-wrap">
                 ${standbyList.map(sb => `
                   <span class="standby-pill-card">
-                    <span>${sb.title}</span>
+                    <span>${escAttr(sb.title)}</span>
                     <button type="button" class="card-act-btn" style="background:var(--green);" data-promote-sb="${sb.id}">＋ 排入</button>
                   </span>
                 `).join("")}
@@ -10986,8 +12079,9 @@ document.addEventListener("click",event=>{
             ${standbyList.length === 0 ? `<div style="padding:20px;text-align:center;color:var(--ink-soft);font-weight:800;">尚無備用行程</div>` : standbyList.map(sb => `
               <div style="border:2.2px solid var(--ink);border-radius:15px;padding:10px 12px;background:var(--lavender-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <div>
-                  <strong>${sb.title}</strong>
-                  <div style="font-size:0.75rem;color:var(--ink-soft);font-weight:700;margin-top:2px;">📍 ${sb.placeName || "未填寫地址"} ｜ ${sb.notes || ""}</div>
+                  <strong>${escAttr(sb.title)}</strong>
+                  <div style="font-size:0.75rem;color:var(--ink-soft);font-weight:700;margin-top:2px;">📍 ${escAttr([sb.parkedFrom?("原訂 "+shortDate(sb.parkedFrom)+" "+(sb.start||"")):"",sb.placeName,sb.notes].filter(Boolean).join(" ｜ "))}</div>
+                  ${sb.parkedFrom&&activeReviews(sb).length?'<small class="parked-alert">請到提醒核對原預約或交通</small>':""}
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
                   <select class="input-box sb-day" aria-label="排入第幾天">${days.map(d => `<option value="${d.date}" ${d.date === dayObj.date ? "selected" : ""}>${d.dayLabel}（${formatDateShort(d.date)}）</option>`).join("")}</select>
@@ -11175,6 +12269,13 @@ document.addEventListener("click",event=>{
           if(!btn.classList.contains("cal-dark-tab")) box.scrollIntoView({block:"start"});
         };
       });
+
+      const batchButton=box.querySelector("[data-move-cards]");
+      if(batchButton)batchButton.onclick=()=>openCardMove(dayObj.date);
+      if(mode==="single")attachDayHold(newStrip);
+
+      const dayMoveButton=box.querySelector("[data-move-day]");
+      if(dayMoveButton)dayMoveButton.onclick=()=>openDayMove(dayObj.date);
 
       box.querySelectorAll("[data-pick-day]").forEach(btn => {
         btn.onclick = () => {
@@ -11436,14 +12537,17 @@ document.addEventListener("click",event=>{
           const idx = TRIP_DATA.standbyEvents.findIndex(x => x.id === btn.dataset.promoteSb);
           if (idx === -1) return;
           const standby=TRIP_DATA.standbyEvents[idx];
-          if(Array.isArray(standby.linkedStay))return restoreReservation(standby,dayObj.date);
+          const targetDay=btn.parentElement.querySelector(".sb-day")?.value||dayObj.date;
+          if(!days.some(d=>d.date===targetDay))return;
+          if(Array.isArray(standby.linkedStay))return restoreReservation(standby,targetDay);
+          if(standby.parkedFrom)return restoreParked(standby,targetDay);
           const snap = cloneDeep(MULTI_STORE);
           const [sb] = TRIP_DATA.standbyEvents.splice(idx, 1);
-          const lastEv = dayEvents[dayEvents.length - 1];
+          const lastEv=getDayEventsSorted(targetDay).at(-1);
           const start = lastEv ? addMinutesToTime(lastEv.start, (lastEv.durationMin || 60) + 30) : "14:00";
           TRIP_DATA.events.push({
             id: sb.id&&!TRIP_DATA.events.some(ev=>ev.id===sb.id)?sb.id:`ev-${Date.now()}`,
-            date: dayObj.date,
+            date: targetDay,
             start,
             durationMin: sb.durationMin ?? 90,
             category: sb.category || "spot",
@@ -11464,10 +12568,10 @@ document.addEventListener("click",event=>{
             transitMode: sb.transitMode||"transit",
             notes: sb.notes || ""
           });
-          appState.calendarMode = "single";
-          saveStore(true, snap);
-          renderAll();
-          showToast(`➕ 已排入 ${dayObj.dayLabel}（${start}）`);
+
+          if(!safeStoreChanges(snap))return;
+          displayMoveDay(targetDay);
+          showToast("已排入 "+shortDate(targetDay)+"（"+start+"）");
         };
       });
 
@@ -12780,6 +13884,9 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
       const docsSpot=els.x_spot_docs.closest(".form-group"),docsTravel=els.x_transport_docs.closest(".form-group");
       docsSpot.classList.add("doc-control");docsTravel.classList.add("doc-control");
       fieldPhoto(docsSpot,"entryPhoto",x.entryPhoto,"入場憑證");
+      const spotFile=docsSpot.querySelector(".field-photo");
+      spotFile.classList.add("spot-voucher-photo");
+      docsSpot.after(spotFile);
       fieldPhoto(docsTravel,"ticketPhoto",x.ticketPhoto,"車票／報到憑證");
       fieldPhoto(els.shuttle.closest(".form-group"),"shuttlePhoto",x.shuttlePhoto,"接駁巴士表");
       connectEventScanner(form,x);
@@ -13361,13 +14468,20 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
           
 
           <div class="form-group">
-            <label>地點名稱或地址*</label>
+            <label for="evTitleInp">地點名稱或地址 *</label>
             <div style="display:flex;gap:6px;">
               <input type="text" id="evTitleInp" name="title" class="input-box" autocomplete="off" value="${escAttr(ev.title)}" required placeholder="輸入店名、景點或地址" style="flex:1;" />
-              <button type="button" class="btn btn-sm btn-blue" id="evPlaceSearchBtn">🔍 搜尋</button>
+
+            </div>
+            <div class="picker-methods">
+              <button type="button" id="evPlaceSearchBtn">一般搜尋</button>
+              <button type="button" data-open-picker aria-expanded="false" aria-controls="placePicker">Google 地點搜尋</button>
             </div>
             <div id="evPlaceAc" class="autocomplete-dropdown" style="display:none;"></div>
-            <div class="form-sub-hint">可混用中文、日文與英文。選地點前請核對分店及地區。</div>
+            <section id="placePicker" hidden aria-label="地點選擇">
+              <div class="picker-head"><strong data-place-caption>Google Maps</strong><button type="button" data-close-picker>收起</button></div>
+              <div data-google-list aria-live="polite"></div><div data-place-review hidden aria-live="polite"></div>
+            </section>
           </div>
 
           <div class="form-group">
@@ -13512,8 +14626,27 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
       let placeAbort = null;
       let placeDebounce = null;
       let isPlaceComposing = false;
+      const picker=setupMapPicker(titleInp.form,()=>{
+        clearTimeout(placeDebounce);placeAbort?.abort();placeAc.style.display="none";
+      },picked=>{
+        const full=streetDetail(picked.detail,picked.name);
+        const keep=full||picked.source==="Google"||picked.source==="機場"||picked.source==="地圖連結";
+        titleInp.value=picked.name;addressInput.value=keep?picked.detail||"":"";fitAddress();
+        document.getElementById("evLatInp").value=String(picked.lat);
+        document.getElementById("evLngInp").value=String(picked.lng);
+        streetStatus(picked.nearby?"這是附近的地址，請核對門牌。":full?"已帶入名稱、地址與座標，儲存後更新小卡。":"已帶入座標，請補上完整地址。");
+        titleInp.form.dispatchEvent(new Event("change",{bubbles:true}));
+        showToast("已帶入選取的地點");
+      });
+      function noPlace(message){
+        placeAc.innerHTML=`<div class="no-match"><span>${escAttr(message)}</span>
+          <button type="button" data-fallback-picker>改用 Google 地點搜尋</button></div>`;
+        placeAc.querySelector("[data-fallback-picker]").onclick=picker.search;
+        placeAc.scrollTop=0;
+      }
 
       async function triggerPlaceSearch(explicit = false) {
+        picker.clear();
         const q = titleInp.value.trim();
         if (!q) {
           placeAc.style.display = "none";
@@ -13524,20 +14657,21 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
         placeAc.innerHTML = `<div class="ac-item" style="color:var(--ink-soft);">🔍 正在搜尋「${escAttr(q)}」...</div>`;
         placeAc.style.display = "block";
 
+        const inFlight=placeAbort;
         try {
           const tripLocHint=dayPlaceHint(titleInp.form?.elements.checkInDate?.closest(".form-group")?.offsetHeight&&titleInp.form.elements.category.value==="stay"?titleInp.form.elements.checkInDate.value:titleInp.form?.elements.date?.value);
           const pending=placeAbort;
-          const results = await searchPlace(q, placeAbort.signal, explicit, tripLocHint);
+          const results = await searchPlace(q, placeAbort.signal, explicit, tripLocHint,true);
           if(!titleInp.isConnected||pending!==placeAbort||pending.signal.aborted||titleInp.value.trim()!==q)return;
           if (results.length === 0) {
-            placeAc.innerHTML = `<div class="ac-item no-match">找不到「${escAttr(q)}」。請試試加上城市、車站名或店名原文。也可直接儲存，稍後再補地址。</div>`;
+            noPlace("找不到「"+q+"」。請加上城市或分店名稱。");
             return;
           }
           placeAc.innerHTML = results.map((r, i) => `
             <div class="ac-item" data-pick-place="${i}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <strong>${escAttr(r.name)}</strong>
-                <span style="font-size:0.68rem;padding:1px 6px;border-radius:6px;background:var(--blue-soft);font-weight:800;">${escAttr(r.source || "地圖")}</span>
+                <span style="font-size:0.68rem;padding:1px 6px;border-radius:6px;background:var(--blue-soft);font-weight:800;">${escAttr(r.source==="Google"?"Google Maps":r.source || "地圖")}</span>
               </div>
               <div style="font-size:0.72rem;color:var(--ink-soft);margin-top:2px;">${escAttr(r.detail||"")}${r.nearby?`<span class="check-place">依座標查得附近地址，請核對門牌</span>`:!streetDetail(r.detail,r.name)?`<span class="check-place">缺少詳細地址</span>`:""}${!r.exact&&r.source!=="Google"&&r.source!=="地圖連結"?"<span class=\"check-place\">請核對名稱與區域</span>":""}</div>
             </div>
@@ -13546,8 +14680,8 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
             item.onclick = async () => {
               let picked = results[Number(item.dataset.pickPlace)];
               if (picked.magicKey) {
-                placeAc.innerHTML = `<div class="ac-item" style="color:var(--ink-soft);">⏳ 正在取得座標...</div>`;
-                picked = await resolveSuggestedPlace(picked, new AbortController().signal);
+                item.setAttribute("aria-busy","true");
+                picked = await resolveSuggestedPlace(picked, pending.signal);
               }
               if(!streetDetail(picked.detail,picked.name)&&picked.source!=="這趟旅程"&&!picked.streetChecked){
                 item.setAttribute("aria-busy","true");
@@ -13556,9 +14690,15 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
               }
               if(!item.isConnected||pending!==placeAbort||pending.signal.aborted||titleInp.value.trim()!==q)return;
               clearTimeout(placeDebounce);placeAbort.abort();
+              if(picked.source!=="這趟旅程"&&hasCoords(picked)){
+                const candidates=results.filter(p=>p!==results[Number(item.dataset.pickPlace)]&&hasCoords(p)&&streetDetail(p.detail,p.name));
+                picker.show([picked,...candidates]);
+                document.querySelector("#placePicker [data-google-pick]")?.click();
+                return;
+              }
               titleInp.value = picked.name;
               const full=streetDetail(picked.detail,picked.name);
-              addressInput.value=full||picked.source==="地圖連結"||picked.source==="機場"?picked.detail:"";
+              addressInput.value=full||picked.source==="地圖連結"||picked.source==="機場"||picked.source==="Google"?picked.detail:"";
               streetStatus(picked.nearby?"依座標查得附近地址，儲存前請核對門牌。":full?"":"已帶入座標，查無完整地址，可手動填寫。");
               fitAddress();
               document.getElementById("evLatInp").value = picked.lat;
@@ -13569,8 +14709,8 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
           });
         } catch (err) {
           if (err.name === "AbortError"||titleInp.value.trim()!==q) return;
-          if(!titleInp.isConnected||titleInp.value.trim()!==q)return;
-          placeAc.innerHTML = `<div class="ac-item" style="color:var(--ink-soft);">部分搜尋服務忙碌或無法連線。可稍後重試，或先手動填入地址。</div>`;
+          if(inFlight!==placeAbort||inFlight.signal.aborted)return;
+          noPlace("一般搜尋暫時未回應，請再試一次。");
         }
       }
 
@@ -13957,7 +15097,7 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
         adultPrice: 0,
         adultQty: Number(TRIP_DATA.meta.adults) || 2,
         childPrice: 0,
-        childQty: Number(TRIP_DATA.meta.children) || 2,
+        childQty: Number(TRIP_DATA.meta.children) || 0,
         payer: (MULTI_STORE.familyMembers[0] && MULTI_STORE.familyMembers[0].name) || "爸爸",
         note: ""
       };
@@ -13968,7 +15108,7 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
         <form id="passEditorForm" class="form-grid">
           <div class="form-group">
             <label>票券名稱 *</label>
-            <input type="text" name="name" class="input-box" value="${p.name || ""}" required placeholder="例：名古屋地鐵全線 24小時環保一日券 / JR PASS 5日券" />
+            <input type="text" name="name" class="input-box" value="${escAttr(p.name || "")}" required placeholder="例：名古屋地鐵全線 24小時環保一日券 / JR PASS 5日券" />
           </div>
 
           <div class="form-row-2">
@@ -13979,15 +15119,16 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
             <div class="form-group">
               <label>使用規則 *</label>
               <select name="consecutive" class="input-box">
-                <option value="true" ${p.consecutive ? "selected" : ""}>連續天數使用（啟用日起連續計算）</option>
-                <option value="false" ${!p.consecutive ? "selected" : ""}>非連續彈性天數（依綁定行程日期計算）</option>
+                <option value="true" ${p.consecutive ? "selected" : ""}>連續使用</option>
+                <option value="false" ${!p.consecutive ? "selected" : ""}>彈性使用</option>
               </select>
             </div>
           </div>
+          <small class="pass-rule">連續使用從啟用日算起，彈性使用只計實際使用日。</small>
 
           <div class="form-row-2">
             <div class="form-group">
-              <label>票券幣別</label>
+              <label class="pass-currency-label">幣別<button type="button" id="passCurrencySearch" aria-expanded="false">查找</button></label>
               <select name="currency" class="input-box">
                 ${CURRENCIES.map(c => `<option value="${c.code}" ${c.code === (p.currency || "JPY") ? "selected" : ""}>${c.code} (${c.name})</option>`).join("")}
               </select>
@@ -13995,36 +15136,48 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
             <div class="form-group">
               <label>付款人（自動計入記帳）</label>
               <select name="payer" class="input-box">
-                ${members.map(m => `<option value="${m.name}" ${m.name === p.payer ? "selected" : ""}>${m.name}</option>`).join("")}
+                ${members.map(m => `<option value="${escAttr(m.name)}" ${m.name === p.payer ? "selected" : ""}>${escAttr(m.name)}</option>`).join("")}
               </select>
             </div>
           </div>
 
-          <div class="form-row-2">
+          <div class="form-row-2 pass-amounts">
             <div class="form-group">
-              <label>🧑 成人單價 / 張數</label>
+              <label for="adultPrice">成人單價 / 張數</label>
               <div style="display:flex;gap:6px;">
-                <input type="number" name="adultPrice" class="input-box" min="0" value="${p.adultPrice || 0}" placeholder="單價" />
-                <input type="number" name="adultQty" class="input-box" min="0" style="width:90px;" value="${p.adultQty ?? 2}" placeholder="張數" />
+                <input type="number" name="adultPrice" id="adultPrice" aria-label="成人單價" inputmode="numeric" class="input-box" min="0" value="${p.adultPrice || 0}" placeholder="單價" />
+                <input type="number" name="adultQty" id="adultQty" aria-label="成人張數" inputmode="numeric" class="input-box" min="0" style="width:90px;" value="${p.adultQty ?? 2}" placeholder="張數" />
               </div>
             </div>
             <div class="form-group">
-              <label>👶 兒童單價 / 張數</label>
+              <label for="childPrice">兒童單價 / 張數</label>
               <div style="display:flex;gap:6px;">
-                <input type="number" name="childPrice" class="input-box" min="0" value="${p.childPrice || 0}" placeholder="單價" />
-                <input type="number" name="childQty" class="input-box" min="0" style="width:90px;" value="${p.childQty ?? 2}" placeholder="張數" />
+                <input type="number" name="childPrice" id="childPrice" aria-label="兒童單價" inputmode="numeric" class="input-box" min="0" value="${p.childPrice || 0}" placeholder="單價" />
+                <input type="number" name="childQty" id="childQty" aria-label="兒童張數" inputmode="numeric" class="input-box" min="0" style="width:90px;" value="${p.childQty ?? 2}" placeholder="張數" />
               </div>
             </div>
           </div>
 
           <div class="form-group">
             <label>使用說明與備註</label>
-            <input type="text" name="note" class="input-box" value="${p.note || ""}" placeholder="例：可搭乘名城線、東山線全線，出示給站務員即可" />
+            <input type="text" name="note" class="input-box" value="${escAttr(p.note || "")}" placeholder="例：可搭乘名城線、東山線全線，出示給站務員即可" />
           </div>
 
           <button type="submit" class="btn btn-green">💾 儲存票券並同步記帳</button>
         </form>
       `);
+      const passSearch=document.getElementById("passCurrencySearch");
+      passSearch.onclick=()=>{
+        const box=passSearch.closest(".form-group"),find=box.querySelector(".cur-find");
+        if(!find)return;
+        const open=box.classList.toggle("finding-currency");
+        passSearch.setAttribute("aria-expanded",String(open));
+        passSearch.textContent=open?"收起":"查找";
+        if(open)find.focus();
+      };
+      passSearch.closest(".form-group").querySelector("select").addEventListener("change",e=>{
+        if(e.isTrusted&&passSearch.getAttribute("aria-expanded")==="true")passSearch.click();
+      });
 
       document.getElementById("passEditorForm").onsubmit = (e) => {
         e.preventDefault();
@@ -14581,7 +15734,7 @@ function sheetFlight(a,ev,parts,end,sheet,warnings){
 
       const routeTitle = appState.mapScope === "all"
         ? `${TRIP_DATA.meta.title}（全行程總覽）`
-        : `${curDay.dayLabel}｜${curDay.mapTitle || `${TRIP_DATA.meta.location}路線`}`;
+        : `${curDay.dayLabel}｜${dayOutline(curDay) || `${TRIP_DATA.meta.location}路線`}`;
 
       const navList = formalEvents.length > 0 ? formalEvents : rawFormal;
       let multiStopUrl = "https://www.google.com/maps";
@@ -16352,14 +17505,27 @@ function setupEmergencyStay(root){
  const parts=s=>s.start.slice(5).replace("-","/")+(s.out?" – "+s.out.slice(5).replace("-","/"):" · 退房日待補");
  const matches=(s,day)=>s.start===day||s.start<day&&s.out>=day;
  const label=(s,d)=>s.out===d?"退房":s.start===d?"入住":"連住";
- root.innerHTML=`<header><strong>住宿地址小卡</strong><button type="button" class="stay-today" ${inTrip(now.date)?"":"hidden"}>今天</button></header>
- <div class="em-day"><button type="button" aria-label="前一天" data-em-step="-1">‹</button><select class="input-box" aria-label="選擇住宿日期">${days.map(d=>`<option value="${d.date}">${escAttr(d.date.replace(/-0?/g,"/")+(d.weekday?" ("+d.weekday.replace(/^(週|星期)/,"")+")":""))}</option>`).join("")}</select><button type="button" aria-label="後一天" data-em-step="1">›</button></div>
+ root.innerHTML=`<header><strong>住宿地址小卡</strong><div class="em-day">
+ <select class="input-box" aria-label="選擇住宿日期">${days.map(d=>`<option value="${d.date}">${shortDate(d.date)}</option>`).join("")}</select>
+ <button type="button" class="stay-today" aria-label="回到目的地今天的住宿">今天</button></div></header>
  <div class="em-addresses" aria-live="polite"></div>`;
  const select=root.querySelector("select"),list=root.querySelector(".em-addresses");
  function show(day){
+    const today=tripNow().date;
+    select.querySelector("[data-today-extra]")?.remove();
+    if(!inTrip(day)&&day===today){
+      const opt=document.createElement("option");
+      opt.value=today;opt.textContent=shortDate(today);opt.dataset.todayExtra="";
+      select.add(opt);
+    }
     chosen=day;select.value=day;
-    const i=select.selectedIndex;
-    root.querySelectorAll("[data-em-step]").forEach(btn=>btn.disabled=!days[i+Number(btn.dataset.emStep)]);
+    root.querySelector(".stay-today").setAttribute("aria-pressed",String(today===day));
+    if(!inTrip(day)){
+      const first=day<days[0].date,near=first?days[0]:days.at(-1);
+      list.innerHTML='<div class="em-outside">今天 '+escAttr(day.replaceAll("-","/"))+' 不在這趟旅程內。<button type="button" data-near-day>查看'+shortDate(near.date)+' 的住宿</button></div>';
+      list.querySelector("button").onclick=()=>{trackToday=false;show(near.date)};
+      return;
+    }
     const active=all.filter(s=>matches(s,day));
     const current=tripNow();
     const leaving=s=>s.out===day&&s.start!==day;
@@ -16420,14 +17586,14 @@ function setupEmergencyStay(root){
     });
  }
  select.onchange=()=>{trackToday=false;show(select.value)};
- root.querySelectorAll("[data-em-step]").forEach(b=>b.onclick=()=>{trackToday=false;show(days[select.selectedIndex+Number(b.dataset.emStep)].date)});
  root.querySelector(".stay-today").onclick=()=>{trackToday=true;show(tripNow().date)};
  show(chosen);
  const timer=setInterval(()=>{
    if(!root.isConnected||trip!==TRIP_DATA){clearInterval(timer);return}
-   const {date:today,min}=tripNow();root.querySelector(".stay-today").hidden=!inTrip(today);
+   const {date:today,min}=tripNow();
+   root.querySelector(".stay-today").setAttribute("aria-pressed",String(today===chosen));
    const switched=all.some(s=>s.out===today&&s.co&&lastMinute<hm(s.co)&&min>=hm(s.co));
-   if(trackToday&&inTrip(today)&&(today!==chosen||switched))show(today);
+   if(trackToday&&(today!==chosen||switched))show(today);
    lastMinute=min;
  },30000);
 }
